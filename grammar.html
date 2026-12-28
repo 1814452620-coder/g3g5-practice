@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mantin 语法特训</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Sans+SC:wght@400;500;700&family=Caveat:wght@600;700&display=swap">
+<style>
+/* VOICE everyday study, same exercise book as the Unit 2 Tense Trainer
+   IDEA lined exercise book: teacher's red pen marks answers, student's blue ink writes them
+   PICTURE the question card itself, keywords underlined in red
+   COLOUR paper #f6f8fc, ink #1d2a44, blue #2c4fd6, red #d6322c, green #1f8a52
+   TYPE Baloo 2 + Noto Sans SC, Caveat for pen marks
+   LAYOUT one centred 680px column: header, card, signal-word sheet */
+:root{
+  color-scheme:light;
+  --paper:#f6f8fc; --sheet:#ffffff; --line:#dfe6f2; --ink:#1d2a44; --muted:#5d6b85;
+  --blue:#2c4fd6; --blue-soft:#e8edff; --red:#d6322c; --red-soft:#fdeceb; --green:#1f8a52; --green-soft:#e6f5ec;
+  --sig:#d6322c;
+  --display:"Baloo 2","Noto Sans SC",system-ui,sans-serif;
+  --body:"Noto Sans SC",system-ui,sans-serif;
+  --pen:"Caveat","Noto Sans SC",cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#11151f; --sheet:#1a2030; --line:#283149; --ink:#e7ecf7; --muted:#9aa6c0;
+  --blue:#8aa3ff; --blue-soft:#232d4f; --red:#ff7a72; --red-soft:#3a2224; --green:#5fd394; --green-soft:#1b3427; --sig:#ff7a72; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#11151f; --sheet:#1a2030; --line:#283149; --ink:#e7ecf7; --muted:#9aa6c0;
+  --blue:#8aa3ff; --blue-soft:#232d4f; --red:#ff7a72; --red-soft:#3a2224; --green:#5fd394; --green-soft:#1b3427; --sig:#ff7a72; color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 32px;
+  padding:24px 16px 48px;overflow-x:clip}
+.wrap{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+header h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,6vw,40px);line-height:1.1;margin:0;text-wrap:balance}
+header h1 span{color:var(--red)}
+header p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:22px clamp(16px,4vw,28px);box-shadow:0 6px 24px rgba(30,50,100,.07)}
+.label{font-size:13px;color:var(--muted);font-weight:700}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}
+.mode{all:unset;cursor:pointer;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;background:var(--sheet)}
+.mode:hover,.mode:focus-visible{border-color:var(--blue);background:var(--blue-soft)}
+.mode b{font-family:var(--display);font-size:18px;font-weight:700}
+.mode small{color:var(--muted);font-size:13px;line-height:1.4}
+.mode .best{font-size:12px;color:var(--green);font-weight:700}
+.mode .tag{align-self:flex-start;font-size:12px;font-weight:700;color:var(--red);background:var(--red-soft);border-radius:99px;padding:1px 8px}
+.mode.mix{border-color:var(--red)}
+.grades{display:flex;gap:8px;flex-wrap:wrap}
+.gbtn{all:unset;cursor:pointer;font-family:var(--display);font-weight:700;font-size:16px;padding:6px 16px;border-radius:99px;border:1.5px solid var(--blue);color:var(--blue)}
+.gbtn.on{background:var(--blue);color:var(--sheet)}
+.gbtn:focus-visible{outline:3px solid var(--blue-soft)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;flex:1;min-width:120px}
+.bar i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.back{all:unset;cursor:pointer;font-weight:700;font-size:14px;color:var(--blue);padding:4px 10px;border:1.5px solid var(--blue);border-radius:99px}
+.back:hover,.back:focus-visible{background:var(--blue-soft)}
+.count{font-variant-numeric:tabular-nums;font-weight:700;color:var(--muted);font-size:14px}
+.q{font-size:clamp(18px,4.2vw,21px);line-height:1.7;margin:16px 0 14px}
+.q .ask{display:block;font-size:15px;color:var(--muted);font-weight:700;margin-top:2px}
+.sig{color:var(--sig);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+.sig.off{color:inherit;text-decoration:none}
+.blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--muted);margin:0 3px;font-weight:700;color:var(--blue);text-align:center;line-height:1.1}
+.hintverb{color:var(--muted);font-size:.9em}
+.opts{display:grid;gap:8px}
+.opt{all:unset;cursor:pointer;border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:500;display:flex;gap:10px;align-items:center}
+.opt:hover:not([disabled]),.opt:focus-visible{border-color:var(--blue);background:var(--blue-soft)}
+.opt .k{font-family:var(--display);font-weight:700;color:var(--muted);width:18px;flex:none}
+.opt.right{border-color:var(--green);background:var(--green-soft)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.opt[disabled]{cursor:default}
+.fill{display:flex;gap:8px;flex-wrap:wrap}
+.fill input{flex:1 1 200px;font:500 18px var(--body);color:var(--blue);background:var(--sheet);border:1.5px solid var(--line);border-radius:10px;padding:6px 12px}
+.fill input:focus{outline:none;border-color:var(--blue)}
+.btn{all:unset;cursor:pointer;font-family:var(--display);font-weight:700;font-size:16px;padding:8px 18px;border-radius:10px;background:var(--blue);color:var(--sheet);text-align:center}
+.btn:focus-visible{outline:3px solid var(--blue-soft)}
+.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.fb{margin-top:16px;border-radius:12px;padding:12px 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start}
+.fb.ok{background:var(--green-soft)} .fb.no{background:var(--red-soft)}
+.mark{font-family:var(--pen);font-size:44px;line-height:.8;color:var(--red);grid-row:span 2}
+.fb.ok .mark{color:var(--green)}
+.fb .head{font-weight:700}
+.fb .why{font-size:14.5px;color:var(--ink)}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;flex-wrap:wrap}
+.score{font-family:var(--pen);font-size:72px;color:var(--red);line-height:1;transform:rotate(-4deg);display:inline-block}
+.review{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.ritem{border-left:3px solid var(--red);padding:4px 0 4px 12px;font-size:14.5px}
+.ritem .you{color:var(--red);text-decoration:line-through}
+.ritem .ans{color:var(--green);font-weight:700}
+.cheat{font-size:14px;color:var(--muted)}
+.cheat summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.cheat table{width:100%;border-collapse:collapse;margin-top:8px}
+.cheat td{border-top:1px solid var(--line);padding:6px 4px;vertical-align:top}
+.cheat td:first-child{font-weight:700;color:var(--ink);white-space:nowrap;padding-right:10px}
+.rules{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px;display:flex;flex-direction:column;gap:14px}
+.rules details{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px}
+.rules summary{cursor:pointer;font-family:var(--display);font-weight:700;font-size:17px}
+.rtab{overflow-x:auto}
+.rtab table{width:100%;border-collapse:collapse;font-size:14px}
+.rtab td{border-top:1px solid var(--line);padding:6px 6px;vertical-align:top}
+.rtab td:first-child{font-weight:700;width:36%}
+.rtab b{color:var(--red)}
+.rtip{margin:10px 0 2px;font-size:14px;font-weight:700;color:var(--blue)}
+.qrule{margin-top:14px}
+.qrule details{border:1.5px dashed var(--line);border-radius:12px;padding:8px 14px}
+.qrule summary{cursor:pointer;font-weight:700;color:var(--blue);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Grammar <span>Trainer</span> 语法特训</h1>
+    <p>Grade 5：Unit 1 · 2 · 5 · 6 · 14 ｜ Grade 3：Unit 1 · 2 · 5 · 6 · 8。先找关键词 → 判断用法 → 写出正确形式。每组 10 题，随机出题。</p>
+  </header>
+  <main class="sheet" id="app"></main>
+  <details class="sheet cheat">
+    <summary>关键词速查 Signal words</summary>
+    <div style="overflow-x:auto"><table>
+      <tr><td>U1 现在完成时</td><td>three times, twice, so far, ever, never, How many…? → have / has + done（做过、做完）</td></tr>
+      <tr><td>U1 完成进行时</td><td>still, all day, for two hours, since 8:00, How long…? → have / has been + doing（还在做）</td></tr>
+      <tr><td>U2 一般现在时</td><td>always, usually, every day / Friday, on weekdays → walk / walks</td></tr>
+      <tr><td>U2 现在进行时</td><td>now, right now, at the moment, Look!, Listen!, Be quiet! → am / is / are + doing</td></tr>
+      <tr><td>U2 一般过去时</td><td>yesterday, last …, … ago, in the past → 过去式；问句 Did + 原形</td></tr>
+      <tr><td>U2 过去进行时</td><td>at 8 pm last night, at this time yesterday, while … → was / were + doing</td></tr>
+      <tr><td>U2 现在完成时</td><td>just, already, ever, never, yet, so far, three times → have / has + done</td></tr>
+      <tr><td>U5 will</td><td>事实（日期、时间、年龄）；I think / I believe / I'm sure / someday / in the future</td></tr>
+      <tr><td>U5 going to</td><td>计划：next week, this summer, I've decided；眼见：Look! / Watch out! / Be careful!</td></tr>
+      <tr><td>U6 现在进行时</td><td>约好的安排：at 3:00 on Saturday, at the library, tickets booked → am / is / are + doing</td></tr>
+      <tr><td>U6 问答</td><td>问句用哪种形式，回答就用哪种：Is he…? → Yes, he is.</td></tr>
+      <tr><td>G3 U1 -ed / -ing</td><td>人的感受 → excited, bored, tired；事情怎么样 → exciting, boring, tiring</td></tr>
+      <tr><td>G3 U2 动名词</td><td>Swimming is fun. / I like reading. / go skiing</td></tr>
+      <tr><td>G3 U5 过去进行时</td><td>yesterday, this morning, after lunch, What were you doing? → was / were + doing</td></tr>
+      <tr><td>G3 U6 when</td><td>was / were + doing（正在做）+ when + 过去式（突然发生）</td></tr>
+      <tr><td>G3 U8 going to</td><td>tomorrow, tonight, next week, this weekend → am / is / are going to + 原形</td></tr>
+      <tr><td>U14 虚拟条件</td><td>现在不是真的：If + 过去式（had, were, could）, would + 原形</td></tr>
+    </table></div>
+  </details>
+</div>
+
+<script>
+{
+const C5 = ["future fact 未来事实","prediction (belief) 相信的预测","future plan 未来计划","prediction (seen) 眼见的预测"];
+const C6 = ["arrangement 安排","future fact 未来事实","prediction (belief) 相信的预测","future plan 未来计划"];
+const BANK = [
+// ===== Unit 1 · u1a 做完了 还是 还在做
+ {c:"u1a",t:"mc",q:"I ___ this book [[for an hour]]. I'm [[still]] reading it.",o:["have been reading","have read","read"],a:0,w:"still 说明还在读 → 现在完成进行时。"},
+ {c:"u1a",t:"mc",q:"I ___ three books about dodos [[this year]].",o:["have read","have been reading","am reading"],a:0,w:"说读完了几本（数量）→ 现在完成时。"},
+ {c:"u1a",t:"mc",q:"It ___ [[since this morning]], and it's [[still]] raining.",o:["has rained","has been raining","rained"],a:1,w:"since + 还在下 → 现在完成进行时。"},
+ {c:"u1a",t:"mc",q:"My dad ___ to London [[three times]].",o:["has been traveling","has traveled","travels"],a:1,w:"three times 是次数 → 现在完成时。"},
+ {c:"u1a",t:"mc",q:"They ___ football [[for two hours]]. They are [[still]] on the field.",o:["have played","have been playing","played"],a:1,w:"for two hours + 还在踢 → 完成进行时。"},
+ {c:"u1a",t:"mc",q:"She ___ her homework. [[Now]] she can watch TV.",o:["has been finishing","has finished","finishes"],a:1,w:"作业已经做完，现在可以看电视 → 现在完成时。"},
+ {c:"u1a",t:"mc",q:"[[How many]] cakes ___ today?",o:["have you made","have you been making","are you making"],a:0,w:"How many 问数量 → 现在完成时。"},
+ {c:"u1a",t:"mc",q:"Ben is wet. He ___ in the rain [[all morning]].",o:["has played","has been playing","plays"],a:1,w:"all morning 一直在做 → 完成进行时。"},
+ {c:"u1a",t:"mc",q:"She ___ [[all day]], and she's [[still]] painting.",o:["has been painting","has painted","painted"],a:0,w:"all day + still → 完成进行时。"},
+ {c:"u1a",t:"mc",q:"Which sentence is correct?",o:["I have been reading this book three times.","I have read this book three times."],a:1,w:"three times 是次数 → 用现在完成时，不用进行时。"},
+ {c:"u1a",t:"fill",q:"We ___ (walk) [[for an hour]]. Are we there yet?",a:["have been walking","'ve been walking"],w:"走了一小时，还在走 → have been walking。"},
+ {c:"u1a",t:"fill",q:"He ___ (finish) his homework, so [[now]] he can play.",a:["has finished","'s finished"],w:"已经做完 → has finished。"},
+ {c:"u1a",t:"fill",q:"The baby ___ (sleep) [[since 1:00]]. Please be quiet!",a:["has been sleeping","'s been sleeping"],w:"1 点开始睡，现在还在睡 → has been sleeping。"},
+ {c:"u1a",t:"fill",q:"I ___ (watch) this movie [[twice]].",a:["have watched","'ve watched"],w:"twice 是次数 → have watched。"},
+ {c:"u1a",t:"fill",q:"My sister ___ (learn) to swim [[for three weeks]]. She's getting better.",a:["has been learning","'s been learning"],w:"学了三周，还在学 → has been learning。"},
+ {c:"u1a",t:"fill",q:"Our class ___ (visit) the science museum [[four times]].",a:["has visited"],w:"four times 是次数 → has visited。"},
+ {c:"u1a",t:"fill",q:"Scientists ___ (study) dodos [[for many years]], and they are [[still]] learning.",a:["have been studying","'ve been studying"],w:"for many years + still → have been studying。"},
+ {c:"u1a",t:"fill",q:"I ___ (write) two emails [[so far]].",a:["have written","'ve written"],w:"so far + 数量 → have written（write 的过去分词双写 t）。"},
+// ===== Unit 1 · u1b 句型与 for / since
+ {c:"u1b",t:"mc",q:"I have been reading ___ two hours.",o:["for","since"],a:0,w:"two hours 是一段时间 → for。"},
+ {c:"u1b",t:"mc",q:"She has lived here ___ 2020.",o:["for","since"],a:1,w:"2020 是开始的时间点 → since。"},
+ {c:"u1b",t:"mc",q:"We have been waiting ___ 8 o'clock.",o:["for","since"],a:1,w:"8 o'clock 是起点 → since。"},
+ {c:"u1b",t:"mc",q:"They have been playing ___ forty minutes.",o:["for","since"],a:0,w:"forty minutes 是一段时间 → for。"},
+ {c:"u1b",t:"mc",q:"I have known Amy ___ I was six.",o:["for","since"],a:1,w:"I was six 是起点 → since。"},
+ {c:"u1b",t:"mc",q:"___ you [[ever]] seen a dodo?",o:["Have","Did","Are"],a:0,w:"ever 问经历 → Have you ever …?"},
+ {c:"u1b",t:"mc",q:"Have you ever been to Japan? — No, I ___.",o:["haven't","didn't","don't"],a:0,w:"Have 问，haven't 答。"},
+ {c:"u1b",t:"mc",q:"[[How long]] ___ you been learning English?",o:["have","did","are"],a:0,w:"How long have you been doing …?"},
+ {c:"u1b",t:"mc",q:"Has she been working all day? — Yes, she ___.",o:["has","is","does"],a:0,w:"Has 问，has 答。"},
+ {c:"u1b",t:"mc",q:"He ___ been swimming for an hour.",o:["have","has","is"],a:1,w:"主语 he → has been。"},
+ {c:"u1b",t:"mc",q:"Which sentence is correct?",o:["We have been play since 3:00.","We have been playing since 3:00."],a:1,w:"完成进行时 = have been + 动词 -ing。"},
+ {c:"u1b",t:"mc",q:"Which sentence is correct?",o:["He has been reading since an hour.","He has been reading for an hour."],a:1,w:"an hour 是一段时间 → for，不能用 since。"},
+ {c:"u1b",t:"fill",q:"Have you [[ever]] ___ (eat) durian?",a:["eaten"],w:"Have you ever + 过去分词：eat → eaten。"},
+ {c:"u1b",t:"fill",q:"She ___ (not finish) her project [[yet]].",a:["hasn't finished","has not finished"],w:"yet 用在否定句 → hasn't + 过去分词。"},
+ {c:"u1b",t:"fill",q:"[[How long]] ___ you been waiting here?",a:["have"],w:"How long have you been + doing？"},
+ {c:"u1b",t:"fill",q:"It ___ (snow) [[since last night]].",a:["has been snowing","'s been snowing"],w:"since last night 一直下 → has been snowing。"},
+ {c:"u1b",t:"fill",q:"I have ___ (be) to Singapore [[twice]].",a:["been"],w:"be 的过去分词 → been。"},
+// ===== Unit 2 · u2a 现在 vs 进行
+ {c:"u2a",t:"mc",q:"Lucas [[usually]] ___ his homework [[every day]] after school.",o:["finishes","is finishing","finished"],a:0,w:"usually / every day 表示习惯 → 一般现在时，主语三单加 -es。"},
+ {c:"u2a",t:"mc",q:"They ___ their group work [[at the moment]].",o:["have prepared","aren't preparing","don't prepare"],a:1,w:"at the moment → 现在进行时 be + doing。"},
+ {c:"u2a",t:"mc",q:"My school [[always]] ___ the small river near us. It is one of the [[regular]] activities.",o:["cleans","has cleaned","is cleaning"],a:0,w:"always / regular 表示经常做 → 一般现在时。"},
+ {c:"u2a",t:"fill",q:"I ___ (learn) about tigers [[every month]] in our environment club.",a:["learn"],w:"every month → 一般现在时，主语 I 用原形。"},
+ {c:"u2a",t:"fill",q:"[[Right now]], they ___ (work) in Brazil to save the rainforest.",a:["are working","'re working"],w:"right now → 现在进行时：are working。"},
+ {c:"u2a",t:"mc",q:"My dad usually drives to work. But [[right now]], he ___ because the weather is nice.",o:["walks","is walking","walked"],a:1,w:"right now → 现在进行时。usually 说的是平时，right now 说的是此刻。"},
+ {c:"u2a",t:"fill",q:"My cousin ___ (swim) in the sea [[every weekend]].",a:["swims"],w:"every weekend → 一般现在时，三单 swims。"},
+ {c:"u2a",t:"fill",q:"[[Listen!]] The birds ___ (sing).",a:["are singing","'re singing"],w:"Listen! → 现在进行时。"},
+ {c:"u2a",t:"mc",q:"The children ___ [[right now]] — they're playing.",o:["don't sleep","aren't sleeping","didn't sleep"],a:1,w:"right now → 现在进行时的否定 aren't + doing。"},
+ {c:"u2a",t:"fill",q:"They ___ (not watch) TV [[on school nights]].",a:["don't watch","do not watch"],w:"on school nights 是习惯 → 一般现在时否定 don't + 原形。"},
+ {c:"u2a",t:"mc",q:"Grandma [[always]] ___ us stories before bed.",o:["is telling","tells","has told"],a:1,w:"always → 一般现在时 tells。"},
+ {c:"u2a",t:"fill",q:"[[At the moment]], Dad ___ (fix) my bike.",a:["is fixing","'s fixing"],w:"at the moment → is fixing。"},
+// ===== Unit 2 · u2b 过去 vs 完成
+ {c:"u2b",t:"fill",q:"Really? I ___ (visit) a wildlife reserve with my family [[last summer]].",a:["visited"],w:"last summer 是具体过去时间 → 一般过去时，不能用 have visited。"},
+ {c:"u2b",t:"mc",q:"Wow! ___ you take many photos there? — Yes! We [[took]] lots.",o:["Are","Did","Have"],a:1,w:"说的是过去的旅行（回答用 took）→ Did + 主语 + 动词原形。"},
+ {c:"u2b",t:"fill",q:"We ___ (stop) buying things made from wild-animal parts [[in the past]].",a:["stopped"],w:"in the past → 过去式。stop → stopped，双写 p。"},
+ {c:"u2b",t:"mc",q:"I ___ a science poster about bees. I finished it two weeks [[ago]].",o:["make","has made","made"],a:2,w:"… ago → 一般过去时。"},
+ {c:"u2b",t:"mc",q:"I ___ a cat in the tree [[while I was walking]] home.",o:["saw","have seen","see"],a:0,w:"while I was walking 说明是过去 → 一般过去时 saw。"},
+ {c:"u2b",t:"mc",q:"___ to the party [[last night]]?",o:["Have you gone","Did you go","Do you go"],a:1,w:"last night → Did you go?"},
+ {c:"u2b",t:"fill",q:"My dad ___ (stop) eating fast food ten years [[ago]].",a:["stopped"],w:"ago → 过去式 stopped。"},
+ {c:"u2b",t:"mc",q:"They have [[already]] ___ the new film.",o:["saw","seen","see"],a:1,w:"have already + 过去分词 seen。"},
+ {c:"u2b",t:"fill",q:"No, I ___ (not see) a real tiger [[yet]].",a:["haven't seen","have not seen"],w:"yet → 现在完成时否定 haven't seen。"},
+ {c:"u2b",t:"mc",q:"I ___ my pencil case two days [[ago]].",o:["have lost","lost","lose"],a:1,w:"ago → 过去式，有具体过去时间不用 have lost。"},
+ {c:"u2b",t:"fill",q:"Our class has [[already]] ___ (plan) more activities.",a:["planned"],w:"already → 现在完成时 has planned（plan 双写 n）。"},
+ {c:"u2b",t:"mc",q:"___ your homework [[yesterday]]?",o:["Have you finished","Did you finish","Are you finishing"],a:1,w:"yesterday → Did you finish?"},
+ {c:"u2b",t:"fill",q:"Two years [[ago]], my family ___ (move) to Nansha.",a:["moved"],w:"ago → moved。"},
+// ===== Unit 2 · u2c 完成 vs 完成进行
+ {c:"u2c",t:"mc",q:"Our class ___ Nansha Waterbird Park [[three times]].",o:["has been visiting","visits","has visited"],a:2,w:"说做了几次 → 现在完成时 has visited，不用进行时。"},
+ {c:"u2c",t:"mc",q:"G5 students ___ for Sports Day [[since last week]].",o:["practised","are practising","have been practising"],a:2,w:"since + 过去时间点，动作一直持续 → 现在完成进行时。"},
+ {c:"u2c",t:"fill",q:"They ___ (work) on this wildlife project [[for two weeks]].",a:["have been working","'ve been working"],w:"for two weeks 持续 → have been working。"},
+ {c:"u2c",t:"mc",q:"I ___ this book [[three times]].",o:["have been reading","have read","read"],a:1,w:"次数 → 现在完成时 have read。"},
+ {c:"u2c",t:"mc",q:"She ___ [[for 40 minutes]], and the bus still hasn't come.",o:["has been waiting","has waited","waits"],a:0,w:"for 40 minutes，还在等 → 完成进行时。"},
+ {c:"u2c",t:"mc",q:"Tom ___ two emails [[so far]] this morning.",o:["has been writing","has written","writes"],a:1,w:"说完成了多少（two emails）→ 现在完成时。"},
+ {c:"u2c",t:"fill",q:"We ___ (practise) our dance [[for two hours]], and we're still practising.",a:["have been practising","'ve been practising","have been practicing"],w:"for two hours + still → 完成进行时。"},
+ {c:"u2c",t:"fill",q:"My brother ___ (break) his arm [[twice]] so far.",a:["has broken"],w:"twice（次数）→ has broken。"},
+ {c:"u2c",t:"mc",q:"It ___ [[since 8 o'clock]], and it's still raining.",o:["has been raining","has rained","rains"],a:0,w:"since + 还在继续 → 完成进行时。"},
+ {c:"u2c",t:"mc",q:"[[How many times]] ___ the zoo? — Four times.",o:["have you been visiting","have you visited","do you visit"],a:1,w:"How many times 问次数 → 现在完成时。"},
+ {c:"u2c",t:"fill",q:"She is out of breath because she ___ (run) [[for 20 minutes]].",a:["has been running","'s been running"],w:"for 20 minutes → has been running（run 双写 n）。"},
+// ===== Unit 2 · 拼写：进行时 -ing
+ {c:"u2s-ing",t:"fill",q:"The leopard ___ (sit) on the rock. （现在进行时）",a:["is sitting","'s sitting"],w:"sit → sitting：短元音 + 一个辅音，双写 t。"},
+ {c:"u2s-ing",t:"fill",q:"The villagers ___ (dig) a new well. （现在完成进行时）",a:["have been digging","'ve been digging"],w:"dig → digging，双写 g。"},
+ {c:"u2s-ing",t:"fill",q:"Look! The boys ___ (swim) in the pool.",a:["are swimming","'re swimming"],w:"swim → swimming，双写 m。"},
+ {c:"u2s-ing",t:"fill",q:"She ___ (run) for 20 minutes, and she's tired now.",a:["has been running","'s been running"],w:"run → running，双写 n。"},
+ {c:"u2s-ing",t:"fill",q:"Mum ___ (shop) at the market right now.",a:["is shopping","'s shopping"],w:"shop → shopping，双写 p。"},
+ {c:"u2s-ing",t:"fill",q:"We ___ (plan) a class party at the moment.",a:["are planning","'re planning"],w:"plan → planning，双写 n。"},
+ {c:"u2s-ing",t:"fill",q:"At 8 pm last night, I ___ (make) a card for Dad. （过去进行时）",a:["was making"],w:"make → making：以不发音的 e 结尾，去 e 加 -ing。"},
+ {c:"u2s-ing",t:"fill",q:"Listen! Grandpa ___ (write) a letter. （现在进行时）",a:["is writing","'s writing"],w:"write → writing：去 e，不双写 t。"},
+ {c:"u2s-ing",t:"fill",q:"The cat ___ (lie) in the sun now.",a:["is lying","'s lying"],w:"lie → lying：ie 变 y 再加 -ing。"},
+ {c:"u2s-ing",t:"fill",q:"Be quiet! The baby ___ (sleep).",a:["is sleeping","'s sleeping"],w:"sleep → sleeping：两个元音字母 ee，不双写。"},
+ {c:"u2s-ing",t:"fill",q:"Our class ___ (visit) the museum right now.",a:["is visiting","'s visiting"],w:"visit → visiting：重音在前面，不双写。"},
+ {c:"u2s-ing",t:"mc",q:"The children are ___ for the bus.",o:["getting","geting","getteing"],a:0,w:"get → getting，双写 t。"},
+// ===== Unit 2 · 拼写：过去式
+ {c:"u2s-past",t:"fill",q:"We ___ (stop) buying things made from animal parts in the past.",a:["stopped"],w:"stop → stopped，双写 p。"},
+ {c:"u2s-past",t:"fill",q:"They ___ (plan) the trip last week.",a:["planned"],w:"plan → planned，双写 n。"},
+ {c:"u2s-past",t:"fill",q:"The children ___ (shop) for snacks yesterday.",a:["shopped"],w:"shop → shopped，双写 p。"},
+ {c:"u2s-past",t:"fill",q:"She ___ (join) the WWF in 2011.",a:["joined"],w:"join → joined：两个元音字母 oi，不双写。"},
+ {c:"u2s-past",t:"fill",q:"He ___ (carry) the heavy box upstairs yesterday.",a:["carried"],w:"carry → carried：辅音 + y，变 y 为 i 加 -ed。"},
+ {c:"u2s-past",t:"fill",q:"We ___ (come) home on Sunday.",a:["came"],w:"come – came – come。"},
+ {c:"u2s-past",t:"fill",q:"Last Monday, our teacher ___ (tell) us about recycling.",a:["told"],w:"tell – told – told。"},
+ {c:"u2s-past",t:"fill",q:"Yes! We ___ (take) lots of photos last summer.",a:["took"],w:"take – took – taken。"},
+ {c:"u2s-past",t:"fill",q:"I ___ (see) a cat in the tree while I was walking home.",a:["saw"],w:"see – saw – seen。"},
+ {c:"u2s-past",t:"fill",q:"Our team ___ (win) the match last Friday.",a:["won"],w:"win – won – won，不是 winned。"},
+ {c:"u2s-past",t:"fill",q:"Mr Lim ___ (teach) us English last year.",a:["taught"],w:"teach – taught – taught。"},
+ {c:"u2s-past",t:"mc",q:"Dad ___ me a new bike two days ago.",o:["buyed","bought","brought"],a:1,w:"buy – bought – bought（brought 是 bring 的过去式）。"},
+// ===== Unit 2 · 拼写：过去分词
+ {c:"u2s-pp",t:"fill",q:"Jim Corbett ___ (teach) himself to identify animals. （现在完成时）",a:["has taught"],w:"teach – taught – taught：has taught。"},
+ {c:"u2s-pp",t:"fill",q:"She has ___ (be) a member of the WWF since 2011.",a:["been"],w:"be – was/were – been。"},
+ {c:"u2s-pp",t:"fill",q:"Our choir has ___ (win) three prizes so far.",a:["won"],w:"win – won – won。"},
+ {c:"u2s-pp",t:"fill",q:"I have already ___ (send) some photos to Grandma.",a:["sent"],w:"send – sent – sent。"},
+ {c:"u2s-pp",t:"fill",q:"He has ___ (write) a story about tigers.",a:["written"],w:"write – wrote – written，双写 t。"},
+ {c:"u2s-pp",t:"fill",q:"They have already ___ (see) the new film.",a:["seen"],w:"see – saw – seen。"},
+ {c:"u2s-pp",t:"fill",q:"Have you ___ (take) any photos today?",a:["taken"],w:"take – took – taken。"},
+ {c:"u2s-pp",t:"fill",q:"My brother has ___ (break) his arm twice.",a:["broken"],w:"break – broke – broken。"},
+ {c:"u2s-pp",t:"fill",q:"I have never ___ (meet) a famous person.",a:["met"],w:"meet – met – met。"},
+ {c:"u2s-pp",t:"fill",q:"We have just ___ (eat) lunch.",a:["eaten"],w:"eat – ate – eaten。"},
+ {c:"u2s-pp",t:"fill",q:"Have you ___ (do) your homework yet?",a:["done"],w:"do – did – done。"},
+ {c:"u2s-pp",t:"mc",q:"Oh no! I have ___ my umbrella at school.",o:["forgot","forgotten","forgetted"],a:1,w:"forget – forgot – forgotten，双写 t。"},
+// ===== Unit 2 · 单一时态：一般现在时
+ {c:"u2t-ps",t:"fill",q:"My brother [[usually]] ___ (watch) TV after dinner.",a:["watches"],w:"usually → 一般现在时；三单，ch 结尾加 -es。"},
+ {c:"u2t-ps",t:"fill",q:"She ___ (study) English [[every day]].",a:["studies"],w:"辅音 + y 结尾：变 y 为 i 加 -es → studies。"},
+ {c:"u2t-ps",t:"fill",q:"The Earth [[always]] ___ (go) around the sun.",a:["goes"],w:"go → goes（o 结尾加 -es）。客观事实也用一般现在时。"},
+ {c:"u2t-ps",t:"fill",q:"We ___ (not have) lessons [[on Sundays]].",a:["don't have","do not have"],w:"主语 we，否定用 don't + 原形。"},
+ {c:"u2t-ps",t:"fill",q:"My dad ___ (not drink) coffee [[every morning]].",a:["doesn't drink","does not drink"],w:"三单否定：doesn't + 动词原形（不是 doesn't drinks）。"},
+ {c:"u2t-ps",t:"mc",q:"___ your sister [[often]] play the piano?",o:["Do","Does","Is"],a:1,w:"主语三单 → Does + 主语 + 原形。"},
+ {c:"u2t-ps",t:"mc",q:"Does Tom like fish? — No, he ___.",o:["doesn't","don't","isn't"],a:0,w:"Does 问，doesn't 答。"},
+ {c:"u2t-ps",t:"fill",q:"Lucas [[usually]] ___ (finish) his homework after school.",a:["finishes"],w:"sh 结尾加 -es → finishes。（Quiz 1 错题）"},
+ {c:"u2t-ps",t:"mc",q:"Water ___ at 100°C.",o:["boils","is boiling","boiled"],a:0,w:"客观事实 → 一般现在时。"},
+ {c:"u2t-ps",t:"fill",q:"Mia ___ (have) piano lessons [[twice a week]].",a:["has"],w:"三单 have → has。"},
+ {c:"u2t-ps",t:"mc",q:"He [[never]] ___ late for school.",o:["is","are","be"],a:0,w:"主语 he，be 动词用 is。"},
+ {c:"u2t-ps",t:"fill",q:"I ___ (learn) about tigers [[every month]] in our club.",a:["learn"],w:"主语 I 用原形。（Quiz 1 错题）"},
+// ===== Unit 2 · 单一时态：现在进行时
+ {c:"u2t-pc",t:"fill",q:"[[Look!]] The bus ___ (come).",a:["is coming","'s coming"],w:"Look! → 现在进行时；come 去 e 加 -ing。"},
+ {c:"u2t-pc",t:"fill",q:"I ___ (read) a book about animals [[now]].",a:["am reading","'m reading"],w:"主语 I → am + doing。"},
+ {c:"u2t-pc",t:"fill",q:"They ___ (not play) football [[at the moment]]. They're doing homework.",a:["aren't playing","are not playing"],w:"否定：aren't + doing。"},
+ {c:"u2t-pc",t:"mc",q:"What ___ you doing [[now]]?",o:["am","are","is"],a:1,w:"主语 you → are。"},
+ {c:"u2t-pc",t:"mc",q:"Is she sleeping? — No, she ___.",o:["isn't","doesn't","aren't"],a:0,w:"Is 问，isn't 答。"},
+ {c:"u2t-pc",t:"fill",q:"[[Listen!]] Someone ___ (knock) at the door.",a:["is knocking","'s knocking"],w:"Listen! → is knocking。"},
+ {c:"u2t-pc",t:"fill",q:"[[Right now]], we ___ (sit) in the classroom.",a:["are sitting","'re sitting"],w:"sit → sitting，双写 t。"},
+ {c:"u2t-pc",t:"fill",q:"[[Be quiet!]] Grandpa ___ (sleep).",a:["is sleeping","'s sleeping"],w:"Be quiet! → 正在睡觉。"},
+ {c:"u2t-pc",t:"mc",q:"Dad usually drives to work, but [[this week]] he ___ the MRT because his car is broken.",o:["takes","is taking","took"],a:1,w:"这段时间暂时的情况 → 现在进行时。"},
+ {c:"u2t-pc",t:"fill",q:"The children ___ (swim) in the pool [[at the moment]].",a:["are swimming","'re swimming"],w:"swim → swimming，双写 m。"},
+ {c:"u2t-pc",t:"fill",q:"Mum ___ (not cook) [[now]]. She is watching TV.",a:["isn't cooking","is not cooking"],w:"否定：isn't + doing。"},
+ {c:"u2t-pc",t:"mc",q:"[[Look!]] The girls ___ a kite.",o:["fly","are flying","flew"],a:1,w:"Look! → are flying。"},
+// ===== Unit 2 · 单一时态：一般过去时
+ {c:"u2t-pa",t:"fill",q:"I ___ (visit) a wildlife reserve [[last summer]].",a:["visited"],w:"last summer → 过去式。（Quiz 1 错题）"},
+ {c:"u2t-pa",t:"mc",q:"___ you take many photos there? — Yes, we took lots.",o:["Did","Are","Have"],a:0,w:"问过去的事 → Did + 主语 + 原形。（Quiz 1 错题）"},
+ {c:"u2t-pa",t:"fill",q:"She ___ (not go) to school [[yesterday]] because she was ill.",a:["didn't go","did not go"],w:"过去否定：didn't + 原形。"},
+ {c:"u2t-pa",t:"fill",q:"We ___ (be) at the zoo [[last Sunday]].",a:["were"],w:"主语 we → were。"},
+ {c:"u2t-pa",t:"fill",q:"Columbus ___ (sail) to America over 500 years [[ago]].",a:["sailed"],w:"ago → 过去式。"},
+ {c:"u2t-pa",t:"mc",q:"Did you see a tiger? — No, we ___.",o:["didn't","don't","haven't"],a:0,w:"Did 问，didn't 答。"},
+ {c:"u2t-pa",t:"fill",q:"My dad ___ (stop) smoking ten years [[ago]].",a:["stopped"],w:"stop → stopped，双写 p。"},
+ {c:"u2t-pa",t:"fill",q:"He ___ (study) hard [[last term]].",a:["studied"],w:"study → studied，y 变 i 加 -ed。"},
+ {c:"u2t-pa",t:"mc",q:"I ___ a science poster. I finished it two weeks [[ago]].",o:["make","have made","made"],a:2,w:"ago → 过去式。（Quiz 1 错题）"},
+ {c:"u2t-pa",t:"fill",q:"[[In 2020]], my family ___ (move) to Guangzhou.",a:["moved"],w:"具体过去年份 → moved。"},
+ {c:"u2t-pa",t:"mc",q:"___ she call you [[last night]]?",o:["Did","Does","Has"],a:0,w:"last night → Did。"},
+ {c:"u2t-pa",t:"fill",q:"They ___ (not watch) TV [[last night]].",a:["didn't watch","did not watch"],w:"didn't + 原形。"},
+// ===== Unit 2 · 单一时态：过去进行时
+ {c:"u2t-pac",t:"fill",q:"[[At 8 pm yesterday]], I ___ (do) my homework.",a:["was doing"],w:"过去某一时刻正在做 → was / were + doing。"},
+ {c:"u2t-pac",t:"fill",q:"[[While]] Dad ___ (wash) the car, it started to rain.",a:["was washing"],w:"while + 过去进行时，表示正在进行时被打断。"},
+ {c:"u2t-pac",t:"mc",q:"What ___ you doing [[at this time yesterday]]?",o:["was","were","did"],a:1,w:"主语 you → were。"},
+ {c:"u2t-pac",t:"fill",q:"We ___ (have) dinner [[when]] the phone rang.",a:["were having"],w:"长动作用过去进行时，短动作（rang）用过去式。"},
+ {c:"u2t-pac",t:"fill",q:"She ___ (not sleep) [[at 10 pm last night]]. She was reading.",a:["wasn't sleeping","was not sleeping"],w:"否定：wasn't + doing。"},
+ {c:"u2t-pac",t:"mc",q:"I saw a cat in the tree [[while]] I ___ home.",o:["walked","was walking","am walking"],a:1,w:"while 后面用过去进行时。"},
+ {c:"u2t-pac",t:"fill",q:"[[When]] the teacher came in, the students ___ (talk) loudly.",a:["were talking"],w:"老师进来那一刻，学生正在说话。"},
+ {c:"u2t-pac",t:"mc",q:"Were they playing football at 4 pm? — Yes, they ___.",o:["were","did","was"],a:0,w:"Were 问，were 答。"},
+ {c:"u2t-pac",t:"fill",q:"[[At this time last Sunday]], my sister ___ (swim).",a:["was swimming"],w:"swim → swimming，双写 m。"},
+ {c:"u2t-pac",t:"fill",q:"[[While]] I ___ (sit) on the bus, I saw my teacher.",a:["was sitting"],w:"sit → sitting，双写 t。"},
+ {c:"u2t-pac",t:"mc",q:"[[When]] the bus came, we ___ in the rain.",o:["waited","were waiting","are waiting"],a:1,w:"车来的时候我们正在等 → 过去进行时。"},
+ {c:"u2t-pac",t:"fill",q:"[[At 7 am this morning]], Mum ___ (make) breakfast.",a:["was making"],w:"make → making，去 e。"},
+// ===== Unit 2 · 单一时态：现在完成时
+ {c:"u2t-pp",t:"fill",q:"I ___ (finish) my homework [[already]].",a:["have finished","'ve finished"],w:"already → have / has + 过去分词。"},
+ {c:"u2t-pp",t:"fill",q:"She ___ (be) to Japan [[three times]].",a:["has been","'s been"],w:"次数 → 现在完成时。"},
+ {c:"u2t-pp",t:"fill",q:"No, I ___ (not see) a real tiger [[yet]].",a:["haven't seen","have not seen"],w:"yet 用于否定句 → haven't + 过去分词。"},
+ {c:"u2t-pp",t:"mc",q:"___ you [[ever]] eaten durian?",o:["Have","Did","Are"],a:0,w:"ever → Have you ever …?"},
+ {c:"u2t-pp",t:"fill",q:"Our class ___ (visit) Nansha Waterbird Park [[three times]].",a:["has visited"],w:"次数 → has visited，不用进行时。（Quiz 1 错题）"},
+ {c:"u2t-pp",t:"fill",q:"My grandparents ___ (live) here [[since 1995]].",a:["have lived","'ve lived"],w:"since + 时间点 → 现在完成时。"},
+ {c:"u2t-pp",t:"fill",q:"Tom ___ (lose) his key, so he can't open the door [[now]].",a:["has lost","'s lost"],w:"过去的动作对现在有影响 → has lost。"},
+ {c:"u2t-pp",t:"mc",q:"I have known her ___ six years.",o:["for","since","ago"],a:0,w:"for + 一段时间。"},
+ {c:"u2t-pp",t:"mc",q:"We have lived here ___ 2019.",o:["for","since","ago"],a:1,w:"since + 时间点。"},
+ {c:"u2t-pp",t:"mc",q:"Has Mum come back? — No, she ___.",o:["hasn't","didn't","isn't"],a:0,w:"Has 问，hasn't 答。"},
+ {c:"u2t-pp",t:"fill",q:"Mr Tan ___ (teach) us English [[since]] Grade 3.",a:["has taught"],w:"teach → taught。（Quiz 1 错题）"},
+ {c:"u2t-pp",t:"mc",q:"Which sentence is correct?",o:["I have visited it last summer.","I visited it last summer.","I have visit it last summer."],a:1,w:"last summer 是具体过去时间，不能和现在完成时连用。"},
+// ===== Unit 2 · 单一时态：现在完成进行时
+ {c:"u2t-ppc",t:"fill",q:"They ___ (work) on this project [[for two weeks]].",a:["have been working","'ve been working"],w:"for + 一段时间，还在做 → have been doing。"},
+ {c:"u2t-ppc",t:"fill",q:"G5 students ___ (practise) for Sports Day [[since last week]].",a:["have been practising","'ve been practising","have been practicing"],w:"since + 持续 → 完成进行时。（Quiz 1 错题）"},
+ {c:"u2t-ppc",t:"fill",q:"It ___ (rain) [[all morning]].",a:["has been raining","'s been raining"],w:"all morning → 完成进行时。"},
+ {c:"u2t-ppc",t:"mc",q:"[[How long]] ___ you been learning English?",o:["have","did","are"],a:0,w:"How long have you been doing …?"},
+ {c:"u2t-ppc",t:"fill",q:"I'm tired because I ___ (run) [[for an hour]].",a:["have been running","'ve been running"],w:"run → running，双写 n。"},
+ {c:"u2t-ppc",t:"fill",q:"She ___ (wait) for the bus [[for 40 minutes]].",a:["has been waiting","'s been waiting"],w:"主语三单 → has been。"},
+ {c:"u2t-ppc",t:"mc",q:"We ___ our dance for two hours, and we're still practising.",o:["practised","have been practising","are practise"],a:1,w:"for two hours + still → 完成进行时。"},
+ {c:"u2t-ppc",t:"fill",q:"My little sister ___ (cry) [[for ten minutes]], and she won't stop.",a:["has been crying","'s been crying"],w:"cry → crying（直接加 -ing）。"},
+ {c:"u2t-ppc",t:"mc",q:"Which sentence is correct?",o:["I have been reading this book three times.","I have read this book three times."],a:1,w:"three times 是次数 → 现在完成时，不用完成进行时。"},
+ {c:"u2t-ppc",t:"fill",q:"The workers ___ (build) the bridge [[since March]].",a:["have been building","'ve been building"],w:"since March → 完成进行时。"},
+ {c:"u2t-ppc",t:"fill",q:"Dad's hands are dirty. He ___ (fix) the car [[all afternoon]].",a:["has been fixing","'s been fixing"],w:"all afternoon，结果看得见 → has been fixing。"},
+ {c:"u2t-ppc",t:"mc",q:"How long have you been waiting? — I ___ for 20 minutes.",o:["have been waiting","waited","am waiting"],a:0,w:"问句怎么问就怎么答。"},
+// ===== Unit 5 · u5a 判断用法
+ {c:"u5a",t:"mc",cat:1,q:"School will start on [[September 1st]].",o:C5,a:0,w:"开学日期是确定的事实 → future fact。"},
+ {c:"u5a",t:"mc",cat:1,q:"[[Look at that dark sky!]] It's going to rain.",o:C5,a:3,w:"看到乌云才推断 → prediction (seen)。"},
+ {c:"u5a",t:"mc",cat:1,q:"[[I think]] people will drive flying cars [[someday]].",o:C5,a:1,w:"I think + someday，心里相信 → prediction (belief)。"},
+ {c:"u5a",t:"mc",cat:1,q:"We're going to visit Grandma [[next weekend]].",o:C5,a:2,w:"已经打算好的事 → future plan。"},
+ {c:"u5a",t:"mc",cat:1,q:"The museum will close [[at 6:00]] today.",o:C5,a:0,w:"闭馆时间是事实 → future fact。"},
+ {c:"u5a",t:"mc",cat:1,q:"[[Watch out!]] You're going to drop the plates.",o:C5,a:3,w:"看到盘子快掉了 → prediction (seen)。"},
+ {c:"u5a",t:"mc",cat:1,q:"Robots will help doctors [[in the future]].",o:C5,a:1,w:"对未来的看法 → prediction (belief)。"},
+ {c:"u5a",t:"mc",cat:1,q:"She's going to learn the guitar [[this summer]].",o:C5,a:2,w:"她的打算 → future plan。"},
+ {c:"u5a",t:"mc",cat:1,q:"[[Tomorrow]] will be Friday.",o:C5,a:0,w:"明天星期几是事实 → future fact。"},
+ {c:"u5a",t:"mc",cat:1,q:"[[I believe]] our team will win the cup one day.",o:C5,a:1,w:"I believe → prediction (belief)。"},
+ {c:"u5a",t:"mc",cat:1,q:"[[Look!]] The baby is going to cry.",o:C5,a:3,w:"看到宝宝的样子才推断 → prediction (seen)。"},
+ {c:"u5a",t:"mc",cat:1,q:"[[I've saved my money.]] I'm going to buy a new bike.",o:C5,a:2,w:"钱已存好，是打算 → future plan。"},
+ {c:"u5a",t:"mc",cat:1,q:"The sun will rise [[at 6:58]] tomorrow.",o:C5,a:0,w:"日出时间是事实 → future fact。"},
+ {c:"u5a",t:"mc",cat:1,q:"[[Someday]], cars will run on water.",o:C5,a:1,w:"someday 对未来的相信 → prediction (belief)。"},
+ {c:"u5a",t:"mc",cat:1,q:"[[Be careful!]] That glass is going to fall.",o:C5,a:3,w:"看到杯子快掉了 → prediction (seen)。"},
+ {c:"u5a",t:"mc",cat:1,q:"My family is going to move to a new flat [[next year]].",o:C5,a:2,w:"家里的计划 → future plan。"},
+// ===== Unit 5 · u5b will 还是 going to
+ {c:"u5b",t:"mc",q:"The sun ___ set at 6:45 [[this evening]].",o:["will","is going to"],a:0,w:"日落时间是事实 → will。"},
+ {c:"u5b",t:"mc",q:"[[Look at]] the boy on that wall! He ___ fall.",o:["will","is going to"],a:1,w:"看到眼前的情况推断 → going to。"},
+ {c:"u5b",t:"mc",q:"[[I've bought the tickets.]] We ___ see a concert on Friday.",o:["will","are going to"],a:1,w:"票已买好，是计划 → going to。"},
+ {c:"u5b",t:"mc",q:"[[I believe]] our team ___ win the cup one day.",o:["will","is going to"],a:0,w:"I believe 表示相信 → will。"},
+ {c:"u5b",t:"mc",q:"My birthday ___ be on a Monday [[next year]].",o:["will","is going to"],a:0,w:"日期是事实 → will。"},
+ {c:"u5b",t:"mc",q:"She [[has packed her bag]]. She ___ travel to Thailand.",o:["will","is going to"],a:1,w:"包都收拾好了，是计划 → going to。"},
+ {c:"u5b",t:"mc",q:"[[Look!]] The bus is full. We ___ get a seat.",o:["won't","aren't going to"],a:1,w:"看到车满了才推断 → aren't going to。"},
+ {c:"u5b",t:"mc",q:"Christmas Day ___ be on a Friday this year.",o:["will","is going to"],a:0,w:"日期是事实 → will。"},
+ {c:"u5b",t:"fill",q:"[[Next year]] I ___ (be) eleven.",a:["will be","'ll be"],w:"年龄是未来事实 → will be。"},
+ {c:"u5b",t:"fill",q:"[[Look at those clouds.]] It ___ (snow).",a:["is going to snow","'s going to snow"],w:"看到云才推断 → is going to snow。"},
+ {c:"u5b",t:"fill",q:"We ___ (paint) the fence this weekend. [[We've already bought the paint.]]",a:["are going to paint","'re going to paint"],w:"油漆已买好，是计划 → are going to paint。"},
+ {c:"u5b",t:"fill",q:"[[I think]] computers ___ (get) even faster.",a:["will get","'ll get"],w:"I think 表示相信 → will get。"},
+ {c:"u5b",t:"fill",q:"[[I'm sure]] you ___ (like) this book.",a:["will like","'ll like"],w:"I'm sure 表示相信 → will like。"},
+ {c:"u5b",t:"fill",q:"[[Be careful!]] You ___ (fall).",a:["are going to fall","'re going to fall"],w:"看到危险才推断 → are going to fall。"},
+ {c:"u5b",t:"fill",q:"My parents ___ (buy) a new car next month. [[They've decided.]]",a:["are going to buy","'re going to buy"],w:"已经决定，是计划 → are going to buy。"},
+ {c:"u5b",t:"fill",q:"[[Someday]], people ___ (live) on Mars.",a:["will live","'ll live"],w:"someday 对未来的相信 → will live。"},
+// ===== Unit 5 · u5c 句型
+ {c:"u5c",t:"mc",q:"Which sentence is correct?",o:["She going to visit her aunt.","She is going to visit her aunt."],a:1,w:"going to 前面一定要有 am / is / are。"},
+ {c:"u5c",t:"mc",q:"Which sentence is correct?",o:["It will to rain tomorrow.","It will rain tomorrow."],a:1,w:"will 后面直接跟动词原形，不加 to。"},
+ {c:"u5c",t:"mc",q:"Which sentence is correct?",o:["They will goes to school.","They will go to school."],a:1,w:"will + 动词原形，不加 -s。"},
+ {c:"u5c",t:"mc",q:"___ you going to play tennis this weekend?",o:["Are","Will","Do"],a:0,w:"going to 的问句：Are you going to …?"},
+ {c:"u5c",t:"mc",q:"Are you going to watch the match? — Yes, I ___.",o:["am","will","do"],a:0,w:"Are you 问，I am 答。"},
+ {c:"u5c",t:"mc",q:"Will robots do our homework? — No, they ___.",o:["won't","don't","aren't"],a:0,w:"Will 问，won't 答。"},
+ {c:"u5c",t:"mc",q:"He ___ going to cook dinner tonight.",o:["am","is","are"],a:1,w:"主语 he → is going to。"},
+ {c:"u5c",t:"mc",q:"We ___ going to visit the zoo.",o:["am","is","are"],a:2,w:"主语 we → are going to。"},
+ {c:"u5c",t:"mc",q:"I ___ going to read this book.",o:["am","is","are"],a:0,w:"主语 I → am going to。"},
+ {c:"u5c",t:"mc",q:"What ___ you going to do this summer?",o:["are","do","will"],a:0,w:"What are you going to do?"},
+ {c:"u5c",t:"fill",q:"I ___ (not go) to the party. I've decided to stay home. （用 be going to）",a:["am not going to go","'m not going to go"],w:"否定：am not going to + 原形。"},
+ {c:"u5c",t:"fill",q:"People ___ (not need) cars in the future. （用 will）",a:["won't need","will not need"],w:"will 的否定 → won't + 原形。"},
+ {c:"u5c",t:"fill",q:"She will ___ (be) twelve next month.",a:["be"],w:"will 后面用原形 be。"},
+ {c:"u5c",t:"fill",q:"___ it be sunny tomorrow? — Yes, it will.",a:["will"],w:"回答用 will，问句也用 Will。"},
+// ===== Unit 6 · u6a 安排、计划还是事实
+ {c:"u6a",t:"mc",q:"[[On Saturday at 3:00]], I ___ my cousin [[at the cinema]].",o:["am meeting","will meet"],a:0,w:"约好了时间和地点 → 现在进行时表示安排。"},
+ {c:"u6a",t:"mc",q:"Dad ___ the dentist [[at 9:30 tomorrow morning]].",o:["is seeing","will see"],a:0,w:"已经预约好的时间 → 安排。"},
+ {c:"u6a",t:"mc",q:"Our class ___ the zoo next Friday. [[The bus is booked.]]",o:["is visiting","will visit"],a:0,w:"车都订好了 → 安排。"},
+ {c:"u6a",t:"mc",q:"On July 4th, I ___ eleven.",o:["am being","will be"],a:1,w:"年龄是未来事实 → will be；be 不用进行时。"},
+ {c:"u6a",t:"mc",q:"[[Someday]], people ___ on the moon.",o:["will live","are living"],a:0,w:"对未来的相信 → will。"},
+ {c:"u6a",t:"mc",q:"[[Look!]] The cat ___ jump onto the table.",o:["will","is going to"],a:1,w:"眼前看到 → going to。"},
+ {c:"u6a",t:"mc",q:"They ___ go camping this summer. [[They've decided.]]",o:["are going to","will"],a:0,w:"已经决定的计划 → going to。"},
+ {c:"u6a",t:"mc",q:"The moon ___ at ten o'clock tonight.",o:["will rise","is rising"],a:0,w:"月亮升起的时间是事实 → will，不是人安排的事。"},
+ {c:"u6a",t:"mc",cat:1,q:"We're having a party [[at my house at 7:00 on Saturday]].",o:C6,a:0,w:"有具体时间、地点 → arrangement。"},
+ {c:"u6a",t:"mc",cat:1,q:"I'm going to take swimming lessons [[next year]].",o:C6,a:3,w:"自己的打算 → future plan。"},
+ {c:"u6a",t:"mc",cat:1,q:"Things will be very different [[in 100 years]].",o:C6,a:2,w:"对未来的看法 → prediction (belief)。"},
+ {c:"u6a",t:"mc",cat:1,q:"The library will open [[at 9:00]] tomorrow.",o:C6,a:1,w:"开馆时间是事实 → future fact。"},
+ {c:"u6a",t:"fill",q:"I ___ (meet) Amy [[at the library at 4:00]] today.",a:["am meeting","'m meeting"],w:"具体时间 + 地点的安排 → am meeting。"},
+ {c:"u6a",t:"fill",q:"Are you free tonight? — No, I ___ (have) dinner with my grandparents [[at 7:00]].",a:["am having","'m having"],w:"约好的晚饭 → am having。"},
+ {c:"u6a",t:"fill",q:"[[In ten years]], I ___ (be) 21.",a:["will be","'ll be"],w:"年龄是事实 → will be。"},
+ {c:"u6a",t:"fill",q:"[[Look at]] that boy! He ___ (fall) off his bike.",a:["is going to fall","'s going to fall"],w:"眼见的预测 → is going to fall。"},
+ {c:"u6a",t:"fill",q:"We ___ (fly) to Bangkok [[at 8 am on Monday]]. We have our tickets.",a:["are flying","'re flying"],w:"票已买好，时间确定 → are flying。"},
+ {c:"u6a",t:"fill",q:"My aunt ___ (arrive) [[at 6:00 this evening]]. Dad is picking her up.",a:["is arriving","'s arriving"],w:"安排好的事 → is arriving。"},
+// ===== Unit 6 · u6b 问句与回答
+ {c:"u6b",t:"fill",q:"[[Who are you going to visit]] today? — I ___ (visit) my grandmother.",a:["am going to visit","'m going to visit"],w:"问句用 going to，回答也用 → am going to visit。"},
+ {c:"u6b",t:"fill",q:"[[Are you working or relaxing]] today? — We ___ (relax) today.",a:["are relaxing","'re relaxing"],w:"问句用现在进行时 → are relaxing。"},
+ {c:"u6b",t:"fill",q:"[[Will the train arrive]] on track 8? — No, it ___ (arrive) on track 14.",a:["will arrive","'ll arrive"],w:"问句用 will → will arrive。"},
+ {c:"u6b",t:"fill",q:"[[Is the artist speaking]] in our class today? — Yes, he ___ (speak) at 2:00.",a:["is speaking","'s speaking"],w:"问句用现在进行时 → is speaking。"},
+ {c:"u6b",t:"fill",q:"[[What time is]] the bus [[leaving]]? — It ___ (leave) at 8:15.",a:["is leaving","'s leaving"],w:"问句用现在进行时 → is leaving。"},
+ {c:"u6b",t:"fill",q:"[[Will]] it be cold tomorrow? — Yes, it ___ (be) very cold.",a:["will be","'ll be"],w:"问句用 will → will be。"},
+ {c:"u6b",t:"fill",q:"[[Are they going to]] paint the room? — Yes, they ___ (paint) it blue.",a:["are going to paint","'re going to paint"],w:"问句用 going to → are going to paint。"},
+ {c:"u6b",t:"mc",q:"Is she taking a test next week? — Yes, she ___.",o:["is","does","will"],a:0,w:"Is 问，is 答。"},
+ {c:"u6b",t:"mc",q:"Are you meeting your friends tomorrow? — No, I ___.",o:["'m not","don't","won't"],a:0,w:"Are you 问，I'm not 答。"},
+ {c:"u6b",t:"mc",q:"Which question is correct?",o:["Are you meeting your friends tomorrow?","Do you meeting your friends tomorrow?"],a:0,w:"现在进行时问句：Are + 主语 + -ing。"},
+ {c:"u6b",t:"mc",q:"Which question is correct?",o:["What time is dinner going to be ready?","What time dinner is going to be ready?"],a:0,w:"问句要把 is 放到主语前面。"},
+ {c:"u6b",t:"mc",q:"Is she meeting her friends at the park tomorrow? （the zoo）",o:["No, she isn't. She's meeting them at the zoo.","No, she doesn't. She meets them at the zoo."],a:0,w:"Is 问，isn't 答，后面继续用现在进行时。"},
+ {c:"u6b",t:"mc",q:"Are we taking a test next week? （yes）",o:["Yes, we are.","Yes, we do.","Yes, we will."],a:0,w:"Are 问，are 答。"},
+ {c:"u6b",t:"mc",q:"What ___ you doing on Saturday afternoon? — I'm playing badminton.",o:["are","do","will"],a:0,w:"回答是 I'm playing → 问句 What are you doing?"},
+ {c:"u6b",t:"mc",q:"___ your dad going to cook tonight? — Yes, he is.",o:["Is","Does","Will"],a:0,w:"Is … going to …? → Yes, he is."},
+ {c:"u6b",t:"mc",q:"Where ___ you meeting Tom? — At the library.",o:["are","do","will"],a:0,w:"meeting 是 -ing 形式 → Where are you meeting …?"},
+// ===== Unit 14 · u14a 句型
+ {c:"u14a",t:"mc",q:"Which sentence is correct?",o:["If I have a dog, I would walk it every day.","If I had a dog, I would walk it every day."],a:1,w:"If 半句用过去式 had。"},
+ {c:"u14a",t:"mc",q:"Which sentence is correct?",o:["If we lived by the sea, we would swim every day.","If we lived by the sea, we will swim every day."],a:0,w:"结果半句用 would，不用 will。"},
+ {c:"u14a",t:"mc",q:"Which sentence is correct?",o:["If I were a bird, I would fly over the city.","If I am a bird, I would fly over the city."],a:0,w:"现在不可能是鸟 → If I were。"},
+ {c:"u14a",t:"mc",q:"Which sentence is correct?",o:["If my friend could fly a plane, we would go to Paris.","If my friend could fly a plane, we will go to Paris."],a:0,w:"结果半句用 would。"},
+ {c:"u14a",t:"mc",q:"If I ___ a million dollars, I would build a zoo.",o:["have","had","will have"],a:1,w:"If 半句用过去式 had。"},
+ {c:"u14a",t:"mc",q:"If my sister could cook, she ___ dinner for us.",o:["will make","would make","makes"],a:1,w:"结果半句 → would + 原形。"},
+ {c:"u14a",t:"mc",q:"If there ___ no cars, the air would be cleaner.",o:["are","were","will be"],a:1,w:"If 半句用过去式 → there were。"},
+ {c:"u14a",t:"mc",q:"If I ___ you, I would study harder.",o:["am","were","will be"],a:1,w:"固定说法：If I were you。"},
+ {c:"u14a",t:"mc",q:"We ___ to school if we didn't have a bus.",o:["would walk","will walk","walked"],a:0,w:"结果半句 → would + 原形；If 半句可以放在后面。"},
+ {c:"u14a",t:"mc",q:"If dogs could talk, what ___ they say?",o:["will","would","do"],a:1,w:"结果半句用 would。"},
+ {c:"u14a",t:"mc",q:"If I ___ fly, I would visit every country.",o:["can","could","will"],a:1,w:"\"能\" 在 If 半句里用 could。"},
+ {c:"u14a",t:"mc",q:"If I ___ wings, I would fly.",o:["would have","had","have"],a:1,w:"If 半句不用 would，用过去式 had。"},
+ {c:"u14a",t:"mc",q:"If she ___ taller, she could reach the shelf.",o:["is","were","will be"],a:1,w:"现在不够高 → If she were taller。"},
+ {c:"u14a",t:"mc",q:"If it ___ so cold, we would go swimming.",o:["isn't","weren't","won't be"],a:1,w:"现在很冷 → If it weren't so cold。"},
+ {c:"u14a",t:"mc",q:"I ___ happy if I won a prize.",o:["would be","will be","am"],a:0,w:"结果半句 → would be。"},
+// ===== Unit 14 · u14b 写出正确形式
+ {c:"u14b",t:"fill",q:"If I ___ (have) more time, I would read more books.",a:["had"],w:"If 半句用过去式 → had。"},
+ {c:"u14b",t:"fill",q:"If she lived near school, she ___ (walk) there.",a:["would walk","'d walk"],w:"结果半句 → would walk。"},
+ {c:"u14b",t:"fill",q:"If we ___ (not have) money, we would need to trade things.",a:["didn't have","did not have"],w:"否定的过去式 → didn't have。"},
+ {c:"u14b",t:"fill",q:"If my dad ___ (be) a chef, he would cook every night.",a:["were","was"],w:"If 半句 → were（口语里 was 也可以）。"},
+ {c:"u14b",t:"fill",q:"If people used only paper money, they ___ (not need) so many coins.",a:["wouldn't need","would not need"],w:"结果半句的否定 → wouldn't need。"},
+ {c:"u14b",t:"fill",q:"If I could speak five languages, I ___ (be) a tour guide.",a:["would be","'d be"],w:"结果半句 → would be。"},
+ {c:"u14b",t:"fill",q:"If you ___ (live) on the moon, you would jump very high.",a:["lived"],w:"If 半句用过去式 → lived。"},
+ {c:"u14b",t:"fill",q:"If I ___ (find) a dinosaur egg, I would give it to a museum.",a:["found"],w:"find 的过去式 → found。"},
+ {c:"u14b",t:"fill",q:"If my cat ___ (can) talk, it would ask for more fish.",a:["could"],w:"can 的过去式 → could。"},
+ {c:"u14b",t:"fill",q:"If we had a car, we ___ (drive) to the beach.",a:["would drive","'d drive"],w:"结果半句 → would drive。"},
+ {c:"u14b",t:"fill",q:"If he ___ (know) the answer, he would tell us.",a:["knew"],w:"know 的过去式 → knew。"},
+ {c:"u14b",t:"fill",q:"If I ___ (win) a prize, I would buy a new bike.",a:["won"],w:"win 的过去式 → won。"},
+ {c:"u14b",t:"fill",q:"If it ___ (not rain), we would play outside.",a:["didn't rain","did not rain"],w:"否定的过去式 → didn't rain。"},
+ {c:"u14b",t:"fill",q:"If I were a teacher, I ___ (not give) any homework.",a:["wouldn't give","would not give"],w:"结果半句的否定 → wouldn't give。"},
+ {c:"u14b",t:"fill",q:"If they ___ (have) wings, they would fly to school.",a:["had"],w:"If 半句用过去式 → had。"},
+// ===== Unit 14 · u14c 理解意思
+ {c:"u14c",t:"mc",q:"\"If I had a bike, I would ride to school.\" 意思是：",o:["我有自行车。","我没有自行车。"],a:1,w:"虚拟条件句说的是不真实的情况 → 其实没有自行车。"},
+ {c:"u14c",t:"mc",q:"\"If it were sunny, we would play outside.\" 现在是晴天吗？",o:["是","不是"],a:1,w:"用了虚拟语气 → 现在不是晴天。"},
+ {c:"u14c",t:"mc",q:"\"If I could swim, I would join the swim team.\" 他会游泳吗？",o:["会","不会"],a:1,w:"If I could swim → 现在不会游。"},
+ {c:"u14c",t:"mc",q:"\"If my brother were here, he would help me.\" 哥哥在这儿吗？",o:["在","不在"],a:1,w:"If he were here → 现在不在。"},
+ {c:"u14c",t:"mc",q:"\"If you had paper money, you wouldn't need so many coins.\" 现在有纸币吗？",o:["有","没有"],a:1,w:"虚拟条件 → 现在还没有纸币。"},
+ {c:"u14c",t:"mc",q:"\"If my mum didn't work, she would pick me up.\" 妈妈工作吗？",o:["工作","不工作"],a:0,w:"If she didn't work 是假设 → 实际上她要工作。"},
+ {c:"u14c",t:"mc",q:"\"If the shop were open, we would buy some bread.\" 商店现在开着吗？",o:["开着","没开"],a:1,w:"If it were open → 现在没开。"},
+ {c:"u14c",t:"mc",q:"哪一句说的是\"现在不可能\"的事？",o:["If it rains tomorrow, I will stay home.","If I were a fish, I would live in the sea."],a:1,w:"人不可能是鱼 → 虚拟条件句；明天下雨是可能的事。"},
+ {c:"u14c",t:"mc",q:"哪一句是虚拟条件句？",o:["If you heat ice, it melts.","If I were rich, I would buy a boat.","If it's sunny, we'll go out."],a:1,w:"If + 过去式 were，后面 would + 原形。"},
+ {c:"u14c",t:"mc",q:"哪一句说的是可能发生的事？",o:["If I finish my homework, I will watch TV.","If I were a cat, I would sleep all day."],a:0,w:"做完作业是可能的 → 真实条件用 will。"},
+ {c:"u14c",t:"mc",q:"\"我不是超人，所以不能飞。\" 用虚拟条件句怎么说？",o:["If I were Superman, I could fly.","If I am Superman, I can fly.","If I were Superman, I can fly."],a:0,w:"If + were，后半句 could / would + 原形。"},
+ {c:"u14c",t:"mc",q:"\"我没有钱，所以不能买那本书。\" 用虚拟条件句怎么说？",o:["If I had money, I would buy that book.","If I have money, I would buy that book.","If I had money, I will buy that book."],a:0,w:"If + 过去式 had，后半句 would + 原形。"},
+ {c:"u14c",t:"mc",q:"\"我不会说法语，否则我会和他聊天。\" 用虚拟条件句怎么说？",o:["If I could speak French, I would talk to him.","If I can speak French, I will talk to him."],a:0,w:"现在不会 → If I could，后半句 would。"},
+ {c:"u14c",t:"mc",q:"\"If we didn't have school today, we would go to the beach.\" 今天要上学吗？",o:["要","不要"],a:0,w:"If we didn't have school 是假设 → 实际上要上学。"},
+// ===== Grade 3 · Unit 1 · -ed / -ing 形容词
+ {c:"g3u1a",t:"mc",q:"The kids are ___ about the school trip.",o:["exciting","excited"],a:1,w:"说孩子们的感受 → -ed：excited。"},
+ {c:"g3u1a",t:"mc",q:"The soccer game is very ___.",o:["exciting","excited"],a:0,w:"说比赛（一件事）怎么样 → -ing：exciting。"},
+ {c:"g3u1a",t:"mc",q:"I'm ___. This movie is so long.",o:["bored","boring"],a:0,w:"说我的感受 → bored。"},
+ {c:"g3u1a",t:"mc",q:"This movie is ___. I want to go home.",o:["bored","boring"],a:1,w:"说电影怎么样 → boring。"},
+ {c:"g3u1a",t:"mc",q:"Tom is ___ in dinosaurs.",o:["interested","interesting"],a:0,w:"说 Tom 的感受 → interested（be interested in）。"},
+ {c:"g3u1a",t:"mc",q:"This book about space is very ___.",o:["interested","interesting"],a:1,w:"说书怎么样 → interesting。"},
+ {c:"g3u1a",t:"mc",q:"After the long walk, I felt ___.",o:["tired","tiring"],a:0,w:"说我的感受 → tired。"},
+ {c:"g3u1a",t:"mc",q:"Cleaning the whole house is ___ work.",o:["tired","tiring"],a:1,w:"说这件工作怎么样 → tiring。"},
+ {c:"g3u1a",t:"mc",q:"Mom was ___ when she saw the cake.",o:["surprised","surprising"],a:0,w:"说妈妈的感受 → surprised。"},
+ {c:"g3u1a",t:"mc",q:"The end of the story was ___.",o:["surprised","surprising"],a:1,w:"说故事结尾怎么样 → surprising。"},
+ {c:"g3u1a",t:"mc",q:"The magic trick was ___!",o:["amazed","amazing"],a:1,w:"说魔术怎么样 → amazing。"},
+ {c:"g3u1a",t:"mc",q:"We were ___ by the fireworks.",o:["amazed","amazing"],a:0,w:"说我们的感受 → amazed。"},
+ {c:"g3u1a",t:"mc",q:"This math problem is ___. I don't understand it.",o:["confused","confusing"],a:1,w:"说题目怎么样 → confusing。"},
+ {c:"g3u1a",t:"mc",q:"I'm ___. Can you say it again?",o:["confused","confusing"],a:0,w:"说我的感受 → confused。"},
+ {c:"g3u1a",t:"mc",q:"The storm was ___.",o:["frightened","frightening"],a:1,w:"说暴风雨怎么样 → frightening。"},
+ {c:"g3u1a",t:"mc",q:"The little dog was ___ of the storm.",o:["frightened","frightening"],a:0,w:"说小狗的感受 → frightened。"},
+ {c:"g3u1a",t:"mc",q:"We are ___ to go to the festival.",o:["exciting","excited"],a:1,w:"说我们的感受 → excited。"},
+ {c:"g3u1a",t:"mc",q:"My brother is reading an ___ book.",o:["interested","interesting"],a:1,w:"说书怎么样 → interesting。"},
+ {c:"g3u1a",t:"mc",q:"哪个词说的是人的感受？",o:["excited","exciting"],a:0,w:"-ed 说人的感受，-ing 说事情怎么样。"},
+ {c:"g3u1a",t:"mc",q:"哪个词说的是一件事（游戏、电影）怎么样？",o:["bored","boring"],a:1,w:"-ing 说事情怎么样：The game is boring."},
+ {c:"g3u1b",t:"fill",q:"The game was ___ (excite).",a:["exciting"],w:"说比赛 → exciting（去 e 加 -ing）。"},
+ {c:"g3u1b",t:"fill",q:"I am ___ (excite) about my birthday.",a:["excited"],w:"说我的感受 → excited。"},
+ {c:"g3u1b",t:"fill",q:"This TV show is ___ (bore).",a:["boring"],w:"说节目 → boring。"},
+ {c:"g3u1b",t:"fill",q:"The students were ___ (bore) in the long meeting.",a:["bored"],w:"说学生的感受 → bored。"},
+ {c:"g3u1b",t:"fill",q:"Ben is ___ (interest) in robots.",a:["interested"],w:"说 Ben 的感受 → interested。"},
+ {c:"g3u1b",t:"fill",q:"The museum was very ___ (interest).",a:["interesting"],w:"说博物馆 → interesting。"},
+ {c:"g3u1b",t:"fill",q:"I'm so ___ (tire). I want to sleep.",a:["tired"],w:"说我的感受 → tired。"},
+ {c:"g3u1b",t:"fill",q:"Running ten laps is ___ (tire).",a:["tiring"],w:"说跑步这件事 → tiring。"},
+ {c:"g3u1b",t:"fill",q:"We were ___ (surprise) to see snow.",a:["surprised"],w:"说我们的感受 → surprised。"},
+ {c:"g3u1b",t:"fill",q:"Her news was ___ (surprise).",a:["surprising"],w:"说消息 → surprising。"},
+ {c:"g3u1b",t:"fill",q:"The view from the top was ___ (amaze).",a:["amazing"],w:"说风景 → amazing。"},
+ {c:"g3u1b",t:"fill",q:"This puzzle is ___ (confuse).",a:["confusing"],w:"说拼图 → confusing。"},
+ {c:"g3u1b",t:"fill",q:"The kids were ___ (excite) to go to the show.",a:["excited"],w:"说孩子们的感受 → excited。"},
+ {c:"g3u1b",t:"fill",q:"The baby was ___ (frighten) by the loud noise.",a:["frightened"],w:"说宝宝的感受 → frightened。"},
+// ===== Grade 3 · Unit 2 · 动名词 Gerunds
+ {c:"g3u2a",t:"mc",q:"___ is my favorite sport.",o:["Swim","Swimming","Swims"],a:1,w:"放在句子开头当名词用 → 动名词 Swimming。"},
+ {c:"g3u2a",t:"mc",q:"My mom enjoys ___ the garden.",o:["water","watering","waters"],a:1,w:"enjoy 后面用动名词 → watering。"},
+ {c:"g3u2a",t:"mc",q:"___ a book before bed is nice.",o:["Read","Reading","Reads"],a:1,w:"当名词用 → Reading。"},
+ {c:"g3u2a",t:"mc",q:"He goes ___ every summer.",o:["swim","swimming","swims"],a:1,w:"go + 动名词：go swimming, go skiing。"},
+ {c:"g3u2a",t:"mc",q:"Ashanti's friends like ___.",o:["skip","skipping","skips"],a:1,w:"like + 动名词 → skipping。"},
+ {c:"g3u2a",t:"mc",q:"run 的动名词是：",o:["runing","running","runs"],a:1,w:"短元音 + 一个辅音，双写 n → running。"},
+ {c:"g3u2a",t:"mc",q:"skip 的动名词是：",o:["skiping","skipping","skipeing"],a:1,w:"双写 p → skipping。"},
+ {c:"g3u2a",t:"mc",q:"ride 的动名词是：",o:["rideing","riding","ridding"],a:1,w:"e 结尾，去 e 加 -ing → riding。"},
+ {c:"g3u2a",t:"mc",q:"sit 的动名词是：",o:["siting","sitting","sitteing"],a:1,w:"双写 t → sitting。"},
+ {c:"g3u2a",t:"mc",q:"write 的动名词是：",o:["writing","writeing","writting"],a:0,w:"去 e 加 -ing，不双写 → writing。"},
+ {c:"g3u2a",t:"mc",q:"\"Cooking is fun.\" 哪个词是动名词？",o:["Cooking","is","fun"],a:0,w:"cook 加 -ing，在这里当名词用。"},
+ {c:"g3u2a",t:"mc",q:"\"Jumping is fun.\" 这里的 jumping 当什么用？",o:["当动词用","当名词用"],a:1,w:"它是句子的主语，像名词一样 → 动名词。"},
+ {c:"g3u2a",t:"mc",q:"Which sentence is correct?",o:["Dance to music is fun!","Dancing to music is fun!"],a:1,w:"放在句子开头当名词 → Dancing。"},
+ {c:"g3u2b",t:"fill",q:"Clare likes to run. She thinks ___ (run) is fun.",a:["running"],w:"run → running，双写 n。"},
+ {c:"g3u2b",t:"fill",q:"Jeff likes to ski. He goes ___ (ski) every year.",a:["skiing"],w:"ski → skiing，直接加 -ing。"},
+ {c:"g3u2b",t:"fill",q:"Rena loves to dance. ___ (dance) to music is fun!",a:["Dancing"],w:"dance → dancing，去 e 加 -ing。"},
+ {c:"g3u2b",t:"fill",q:"My friends like ___ (skip).",a:["skipping"],w:"skip → skipping，双写 p。"},
+ {c:"g3u2b",t:"fill",q:"I enjoy ___ (read) comics.",a:["reading"],w:"read → reading，直接加 -ing。"},
+ {c:"g3u2b",t:"fill",q:"___ (clean) is hard work.",a:["Cleaning"],w:"clean → Cleaning。"},
+ {c:"g3u2b",t:"fill",q:"My sister is good at ___ (draw).",a:["drawing"],w:"draw → drawing。"},
+ {c:"g3u2b",t:"fill",q:"Dad likes ___ (cook) on weekends.",a:["cooking"],w:"cook → cooking。"},
+ {c:"g3u2b",t:"fill",q:"___ (ride) a bike is easy.",a:["Riding"],w:"ride → Riding，去 e。"},
+ {c:"g3u2b",t:"fill",q:"We love ___ (play) in the park.",a:["playing"],w:"play → playing。"},
+ {c:"g3u2b",t:"fill",q:"___ (write) stories is fun.",a:["Writing"],w:"write → Writing，去 e。"},
+ {c:"g3u2b",t:"fill",q:"Maria likes ___ (land) on one foot.",a:["landing"],w:"land → landing。"},
+ {c:"g3u2b",t:"fill",q:"Do you like ___ (sing)?",a:["singing"],w:"sing → singing。"},
+ {c:"g3u2b",t:"fill",q:"___ (swim) in the sea is cool!",a:["Swimming"],w:"swim → Swimming，双写 m。"},
+// ===== Grade 3 · Unit 5 · 过去进行时
+ {c:"g3u5a",t:"mc",q:"What was Sarah doing [[yesterday]]? She ___ in the park.",o:["played","was playing"],a:1,w:"问 \"在做什么\" → 过去进行时 was playing。"},
+ {c:"g3u5a",t:"mc",q:"What was Thomas doing [[before school this morning]]? He ___ the bus.",o:["was riding","rides"],a:0,w:"过去某段时间正在做 → was riding。"},
+ {c:"g3u5a",t:"mc",q:"What were you doing [[after lunch]]? I ___ a book.",o:["was reading","read"],a:0,w:"问 \"在做什么\" → was reading。"},
+ {c:"g3u5a",t:"mc",q:"They ___ at a table.",o:["was sitting","were sitting"],a:1,w:"they → were。"},
+ {c:"g3u5a",t:"mc",q:"I ___ TV at 7:00 last night.",o:["was watching","were watching"],a:0,w:"I → was。"},
+ {c:"g3u5a",t:"mc",q:"We ___ in the pool yesterday afternoon.",o:["was swimming","were swimming"],a:1,w:"we → were。"},
+ {c:"g3u5a",t:"mc",q:"My dad ___ dinner.",o:["was cooking","were cooking"],a:0,w:"my dad（he）→ was。"},
+ {c:"g3u5a",t:"mc",q:"The birds ___ in the tree.",o:["was singing","were singing"],a:1,w:"the birds（they）→ were。"},
+ {c:"g3u5a",t:"mc",q:"You ___ a song.",o:["was singing","were singing"],a:1,w:"you → were。"},
+ {c:"g3u5a",t:"mc",q:"What ___ they doing yesterday?",o:["was","were"],a:1,w:"they → were。"},
+ {c:"g3u5a",t:"mc",q:"What ___ she doing after school?",o:["was","were"],a:0,w:"she → was。"},
+ {c:"g3u5a",t:"mc",q:"Was he sleeping? — Yes, he ___.",o:["was","were","did"],a:0,w:"Was 问，was 答。"},
+ {c:"g3u5b",t:"fill",q:"What were you doing yesterday? I ___ (play) soccer.",a:["was playing"],w:"I → was + playing。"},
+ {c:"g3u5b",t:"fill",q:"What was Mia doing at 3:00? She ___ (draw) a picture.",a:["was drawing"],w:"she → was drawing。"},
+ {c:"g3u5b",t:"fill",q:"What were the kids doing? They ___ (run) in the park.",a:["were running"],w:"they → were；run → running，双写 n。"},
+ {c:"g3u5b",t:"fill",q:"What was Dad doing this morning? He ___ (wash) the car.",a:["was washing"],w:"he → was washing。"},
+ {c:"g3u5b",t:"fill",q:"What were you and Ben doing? We ___ (eat) lunch.",a:["were eating"],w:"we → were eating。"},
+ {c:"g3u5b",t:"fill",q:"What was the cat doing? It ___ (sleep) on the bed.",a:["was sleeping"],w:"it → was sleeping。"},
+ {c:"g3u5b",t:"fill",q:"What were they doing at the beach? They ___ (swim).",a:["were swimming"],w:"swim → swimming，双写 m。"},
+ {c:"g3u5b",t:"fill",q:"What was Grandma doing? She ___ (make) a cake.",a:["was making"],w:"make → making，去 e。"},
+ {c:"g3u5b",t:"fill",q:"What were you doing last night? I ___ (read) a book.",a:["was reading"],w:"I → was reading。"},
+ {c:"g3u5b",t:"fill",q:"What was your brother doing? He ___ (ride) his bike.",a:["was riding"],w:"ride → riding，去 e。"},
+ {c:"g3u5b",t:"fill",q:"What ___ they doing yesterday?",a:["were"],w:"they → were。"},
+ {c:"g3u5b",t:"fill",q:"What ___ Sam doing after school?",a:["was"],w:"Sam（he）→ was。"},
+// ===== Grade 3 · Unit 6 · 过去进行时 + 一般过去时
+ {c:"g3u6a",t:"mc",q:"I was running in the park ___ I saw a beautiful blue bird.",o:["when","what","and"],a:0,w:"正在做的事 + when + 突然发生的事。"},
+ {c:"g3u6a",t:"mc",q:"Jen was going to the movies when her phone ___.",o:["rang","was ringing"],a:0,w:"突然发生的事 → 一般过去时 rang。"},
+ {c:"g3u6a",t:"mc",q:"Mike ___ a book when he fell asleep.",o:["read","was reading"],a:1,w:"正在进行的事 → was reading。"},
+ {c:"g3u6a",t:"mc",q:"We were eating lunch when it ___ to rain.",o:["started","was starting"],a:0,w:"突然发生 → started。"},
+ {c:"g3u6a",t:"mc",q:"I ___ to school when I saw an orange butterfly.",o:["walked","was walking"],a:1,w:"正在进行 → was walking。"},
+ {c:"g3u6a",t:"mc",q:"Mom was cooking when the doorbell ___.",o:["rang","was ringing"],a:0,w:"突然发生 → rang。"},
+ {c:"g3u6a",t:"mc",q:"The children ___ when the teacher came in.",o:["were talking","talked"],a:0,w:"老师进来时，孩子们正在说话 → were talking。"},
+ {c:"g3u6a",t:"mc",q:"I was sleeping when my dog ___.",o:["barked","was barking"],a:0,w:"突然发生 → barked。"},
+ {c:"g3u6a",t:"mc",q:"\"I was walking to school when I saw a butterfly.\" 哪部分是正在进行的事？",o:["I was walking to school","I saw a butterfly"],a:0,w:"was + -ing 那部分是正在进行的事。"},
+ {c:"g3u6a",t:"mc",q:"\"Tom was playing when he fell down.\" 哪部分是突然发生的事？",o:["Tom was playing","he fell down"],a:1,w:"一般过去时那部分是突然发生的事。"},
+ {c:"g3u6a",t:"mc",q:"Jen was going to the movies …",o:["when her phone rang.","when he fell asleep.","when I saw a blue bird."],a:0,w:"Jen 是女生 → her phone。"},
+ {c:"g3u6a",t:"mc",q:"Mike was reading a book …",o:["when her phone rang.","when he fell asleep.","when I saw a blue bird."],a:1,w:"Mike 是男生 → he fell asleep。"},
+ {c:"g3u6b",t:"fill",q:"I ___ (watch) TV when Dad came home.",a:["was watching"],w:"正在进行 → was watching。"},
+ {c:"g3u6b",t:"fill",q:"She was riding her bike when she ___ (see) a cat.",a:["saw"],w:"突然发生 → see 的过去式 saw。"},
+ {c:"g3u6b",t:"fill",q:"We ___ (play) outside when it started to rain.",a:["were playing"],w:"正在进行 → were playing。"},
+ {c:"g3u6b",t:"fill",q:"Tom was swimming when he ___ (hear) a whistle.",a:["heard"],w:"hear → heard。"},
+ {c:"g3u6b",t:"fill",q:"The baby ___ (sleep) when the phone rang.",a:["was sleeping"],w:"正在进行 → was sleeping。"},
+ {c:"g3u6b",t:"fill",q:"I was eating breakfast when my friend ___ (call).",a:["called"],w:"call → called。"},
+ {c:"g3u6b",t:"fill",q:"They ___ (walk) home when they found a puppy.",a:["were walking"],w:"正在进行 → were walking。"},
+ {c:"g3u6b",t:"fill",q:"Mom was reading when the lights ___ (go) out.",a:["went"],w:"go → went。"},
+ {c:"g3u6b",t:"fill",q:"My sister ___ (draw) when she dropped her pencil.",a:["was drawing"],w:"正在进行 → was drawing。"},
+ {c:"g3u6b",t:"fill",q:"We were singing when the teacher ___ (come) in.",a:["came"],w:"come → came。"},
+ {c:"g3u6b",t:"fill",q:"Dad ___ (cook) when the cat jumped on the table.",a:["was cooking"],w:"正在进行 → was cooking。"},
+ {c:"g3u6b",t:"fill",q:"I was running in the park when I ___ (fall) down.",a:["fell"],w:"fall → fell。"},
+// ===== Grade 3 · Unit 8 · going to 计划
+ {c:"g3u8a",t:"fill",q:"I am drinking some water. → I'm ___ drink some water.",a:["going to"],w:"将来计划 → be going to + 原形。"},
+ {c:"g3u8a",t:"fill",q:"You ate breakfast. → You are ___ eat breakfast.",a:["going to"],w:"be going to + 原形 eat。"},
+ {c:"g3u8a",t:"fill",q:"I like to play basketball. → I'm ___ play tomorrow.",a:["going to"],w:"tomorrow 的计划 → going to。"},
+ {c:"g3u8a",t:"fill",q:"She ___ (visit) her grandma tomorrow.",a:["is going to visit","'s going to visit"],w:"she → is going to visit。"},
+ {c:"g3u8a",t:"fill",q:"We ___ (have) a picnic on Saturday.",a:["are going to have","'re going to have"],w:"we → are going to have。"},
+ {c:"g3u8a",t:"fill",q:"I ___ (take) care of my little brother all day.",a:["am going to take","'m going to take"],w:"I → am going to take。"},
+ {c:"g3u8a",t:"fill",q:"They ___ (watch) a movie tonight.",a:["are going to watch","'re going to watch"],w:"they → are going to watch。"},
+ {c:"g3u8a",t:"fill",q:"Dad ___ (wash) the car this afternoon.",a:["is going to wash","'s going to wash"],w:"Dad（he）→ is going to wash。"},
+ {c:"g3u8a",t:"fill",q:"He ___ (play) soccer after school.",a:["is going to play","'s going to play"],w:"he → is going to play。"},
+ {c:"g3u8a",t:"fill",q:"I ___ (read) a new book this weekend.",a:["am going to read","'m going to read"],w:"I → am going to read。"},
+ {c:"g3u8a",t:"fill",q:"You ___ (help) Mom tomorrow.",a:["are going to help","'re going to help"],w:"you → are going to help。"},
+ {c:"g3u8a",t:"fill",q:"My friends ___ (swim) at the beach next week.",a:["are going to swim","'re going to swim"],w:"my friends（they）→ are going to swim。"},
+ {c:"g3u8b",t:"mc",q:"I ___ going to visit the zoo.",o:["am","is","are"],a:0,w:"I → am。"},
+ {c:"g3u8b",t:"mc",q:"She ___ going to make a cake.",o:["am","is","are"],a:1,w:"she → is。"},
+ {c:"g3u8b",t:"mc",q:"We ___ going to play games.",o:["am","is","are"],a:2,w:"we → are。"},
+ {c:"g3u8b",t:"mc",q:"They ___ going to ride bikes.",o:["am","is","are"],a:2,w:"they → are。"},
+ {c:"g3u8b",t:"mc",q:"Tom ___ going to clean his room.",o:["am","is","are"],a:1,w:"Tom（he）→ is。"},
+ {c:"g3u8b",t:"mc",q:"Which sentence is correct?",o:["I'm going to eat lunch.","I'm going eat lunch."],a:0,w:"going 后面要有 to。"},
+ {c:"g3u8b",t:"mc",q:"Which sentence is correct?",o:["She is going to sing.","She going to sing."],a:0,w:"going to 前面要有 am / is / are。"},
+ {c:"g3u8b",t:"mc",q:"Which sentence is correct?",o:["We are going to plays.","We are going to play."],a:1,w:"going to 后面用动词原形。"},
+ {c:"g3u8b",t:"mc",q:"___ you going to go to the party? — Yes, I am.",o:["Are","Is","Am"],a:0,w:"you → Are you going to …?"},
+ {c:"g3u8b",t:"mc",q:"Is he going to swim? — No, he ___.",o:["isn't","aren't","doesn't"],a:0,w:"Is 问，isn't 答。"},
+ {c:"g3u8b",t:"mc",q:"I'm going to ___ my homework tonight.",o:["do","does","doing"],a:0,w:"going to + 动词原形 do。"},
+ {c:"g3u8b",t:"mc",q:"\"I am going to visit Grandma.\" 说的是：",o:["过去的事","已经计划好的将来的事","现在正在做的事"],a:1,w:"going to 说将来的计划，说话前就计划好了。"},
+];
+
+const UNITS = [
+ {id:"u1",grade:5,name:"Unit 1",title:"现在完成时 vs 完成进行时",sub:"have done vs have been doing，for / since",modes:[
+   {id:"u1a",name:"做完了，还是还在做？",sub:"three times / so far vs still / all day"},
+   {id:"u1b",name:"句型与 for / since",sub:"Have you ever…? How long…? 短答"}]},
+ {id:"u2",grade:5,name:"Unit 2",title:"时态复习",sub:"一般现在 / 现在进行 / 一般过去 / 现在完成",extra:["ing","past","pp"],modes:[
+   {id:"u2a",group:"时态对比",name:"现在 vs 进行",sub:"usually / every … vs now / at the moment"},
+   {id:"u2b",group:"时态对比",name:"过去 vs 完成",sub:"last / ago / in the past，Did 问句",weak:1},
+   {id:"u2c",group:"时态对比",name:"完成 vs 完成进行",sub:"three times vs for / since",weak:1},
+   {id:"u2s-ing",group:"拼写与不规则动词",name:"进行时 -ing",sub:"sitting, running, making, lying",rule:"ing"},
+   {id:"u2s-past",group:"拼写与不规则动词",name:"一般过去时 过去式",sub:"stopped, carried, came, told, won, taught",rule:"past"},
+   {id:"u2s-pp",group:"拼写与不规则动词",name:"现在完成时 过去分词",sub:"been, taught, written, seen, broken",rule:"pp"},
+   {id:"u2t-ps",group:"单一时态专项",name:"一般现在时",sub:"三单 -s / -es，don't / doesn't，Do / Does"},
+   {id:"u2t-pc",group:"单一时态专项",name:"现在进行时",sub:"am / is / are + doing，Look! / now"},
+   {id:"u2t-pa",group:"单一时态专项",name:"一般过去时",sub:"过去式，didn't，Did 问句"},
+   {id:"u2t-pac",group:"单一时态专项",name:"过去进行时",sub:"was / were + doing，while / when"},
+   {id:"u2t-pp",group:"单一时态专项",name:"现在完成时",sub:"already / yet / ever，for vs since"},
+   {id:"u2t-ppc",group:"单一时态专项",name:"现在完成进行时",sub:"have been + doing，How long"}]},
+ {id:"u5",grade:5,name:"Unit 5",title:"will vs going to",sub:"事实、信念用 will；计划、眼见用 going to",modes:[
+   {id:"u5a",name:"判断用法",sub:"fact / belief / plan / seen 四选一"},
+   {id:"u5b",name:"will 还是 going to？",sub:"选择 + 填空"},
+   {id:"u5c",name:"句型",sub:"am / is / are going to，will + 原形，否定和问句"}]},
+ {id:"u6",grade:5,name:"Unit 6",title:"现在进行时表将来",sub:"约好的安排 + will / going to 复习",modes:[
+   {id:"u6a",name:"安排、计划还是事实？",sub:"am meeting / going to / will"},
+   {id:"u6b",name:"问句与回答",sub:"怎么问就怎么答，短答"}]},
+ {id:"u14",grade:5,name:"Unit 14",title:"虚拟条件句",sub:"If + 过去式, would + 原形",modes:[
+   {id:"u14a",name:"句型选择",sub:"had / were / could，would 不是 will"},
+   {id:"u14b",name:"写出正确形式",sub:"填空：If 半句和结果半句"},
+   {id:"u14c",name:"理解意思",sub:"现在是真的吗？中译英"}]},
+ {id:"g3u1",grade:3,name:"Unit 1",title:"-ed 和 -ing 形容词",sub:"excited 说人的感受，exciting 说事情",modes:[
+   {id:"g3u1a",name:"选 -ed 还是 -ing",sub:"excited / exciting, bored / boring…"},
+   {id:"g3u1b",name:"写出形容词",sub:"(excite) → excited 还是 exciting？"}]},
+ {id:"g3u2",grade:3,name:"Unit 2",title:"动名词 Gerunds",sub:"动词加 -ing 当名词用：Swimming is fun.",modes:[
+   {id:"g3u2a",name:"选出动名词",sub:"像名词一样用，拼写：running, riding"},
+   {id:"g3u2b",name:"写出动名词",sub:"Clare likes to run. ___ is fun."}]},
+ {id:"g3u5",grade:3,name:"Unit 5",title:"过去进行时",sub:"was / were + -ing：过去某时正在做",modes:[
+   {id:"g3u5a",name:"选过去进行时",sub:"was 还是 were，played 还是 was playing"},
+   {id:"g3u5b",name:"写出过去进行时",sub:"What were you doing? I was …"}]},
+ {id:"g3u6",grade:3,name:"Unit 6",title:"过去进行时 + 一般过去时",sub:"正在做的事 when 突然发生的事",modes:[
+   {id:"g3u6a",name:"选择与配对",sub:"I was walking … when I saw …"},
+   {id:"g3u6b",name:"填空",sub:"was / were + -ing 还是过去式？"}]},
+ {id:"g3u8",grade:3,name:"Unit 8",title:"going to 表示计划",sub:"am / is / are going to + 原形",modes:[
+   {id:"g3u8a",name:"变成将来计划",sub:"I'm going to …"},
+   {id:"g3u8b",name:"am / is / are going to",sub:"选择、改错、问答"}]},
+];
+
+const RULES = {
+ u1:{name:"Unit 1 规则：现在完成时 vs 完成进行时",html:`<div class="rtab"><table>
+  <tr><td>现在完成时 have / has + 过去分词</td><td>说到现在为止<b>做过、做完</b>的事（经历、次数、数量）。<br>I <b>have read</b> books about dodos.</td></tr>
+  <tr><td>现在完成进行时 have / has been + -ing</td><td>过去开始、<b>现在还在做</b>的事。<br>I <b>have been reading</b> this book for an hour.</td></tr>
+  <tr><td>怎么判断</td><td>做完了 / 说次数（three times, so far, How many）→ have done<br>还在做（still, all day, How long）→ have been doing</td></tr>
+  <tr><td>for 还是 since</td><td><b>for</b> + 一段时间：for two hours, for a week<br><b>since</b> + 起点：since 2020, since Monday, since I was six</td></tr>
+ </table></div>`},
+ u2:{name:"Unit 2 规则：时态复习",html:`<div class="rtab"><table>
+  <tr><td>一般现在时</td><td>经常做的事、习惯、事实：Tigers <b>go</b> to the river every day.</td></tr>
+  <tr><td>现在进行时</td><td>此刻正在发生：Tigers <b>are going</b> to the river to drink.</td></tr>
+  <tr><td>一般过去时</td><td>过去某个时间发生并结束：Tigers <b>went</b> to the river yesterday.</td></tr>
+  <tr><td>现在完成时 ①</td><td>到现在为止发生的事：People <b>have cleared</b> forests to grow crops.</td></tr>
+  <tr><td>现在完成时 ②</td><td>过去发生、对现在有影响：The animals' habitat <b>has suffered</b>.</td></tr>
+  <tr><td>现在完成时 ③</td><td>过去开始、现在还在继续：Tigers <b>have</b> always <b>lived</b> in thick jungles.</td></tr>
+ </table></div><p class="rtip">先找时间词：every day → 现在时；now / Look! → 进行时；yesterday / ago → 过去时；so far / already / ever → 完成时。</p>`},
+ ing:{name:"进行时 -ing 拼写规则",html:`<div class="rtab"><table>
+  <tr><td>一般情况：直接加 -ing</td><td>read → read<b>ing</b>　play → play<b>ing</b>　cry → cry<b>ing</b></td></tr>
+  <tr><td>不发音的 e 结尾：去 e 加 -ing</td><td>make → mak<b>ing</b>　write → writ<b>ing</b>　come → com<b>ing</b>　have → hav<b>ing</b></td></tr>
+  <tr><td>短元音 + 一个辅音结尾（重读）：双写辅音</td><td>sit → si<b>tt</b>ing　run → ru<b>nn</b>ing　swim → swi<b>mm</b>ing　dig → di<b>gg</b>ing　shop → sho<b>pp</b>ing　get → ge<b>tt</b>ing　plan → pla<b>nn</b>ing</td></tr>
+  <tr><td>ie 结尾：ie 变 y 加 -ing</td><td>lie → l<b>y</b>ing　die → d<b>y</b>ing　tie → t<b>y</b>ing</td></tr>
+  <tr><td>不双写的情况</td><td>两个元音字母：sleep → sleeping, read → reading<br>两个辅音结尾：help → helping, work → working<br>重音不在最后：visit → visiting, open → opening<br>w / x / y 结尾：snow → snowing, fix → fixing, play → playing</td></tr>
+ </table></div>`},
+ past:{name:"一般过去时 过去式拼写规则",html:`<p class="rtip">规则动词：加 -ed</p><div class="rtab"><table>
+  <tr><td>一般情况：直接加 -ed</td><td>visit → visit<b>ed</b>　join → join<b>ed</b>　work → work<b>ed</b></td></tr>
+  <tr><td>e 结尾：只加 -d</td><td>move → move<b>d</b>　live → live<b>d</b>　like → like<b>d</b></td></tr>
+  <tr><td>辅音 + y 结尾：y 变 i 加 -ed</td><td>study → stud<b>ied</b>　carry → carr<b>ied</b>　cry → cr<b>ied</b></td></tr>
+  <tr><td>元音 + y 结尾：直接加 -ed</td><td>play → play<b>ed</b>　stay → stay<b>ed</b>　enjoy → enjoy<b>ed</b></td></tr>
+  <tr><td>短元音 + 一个辅音：双写加 -ed</td><td>stop → sto<b>pp</b>ed　plan → pla<b>nn</b>ed　shop → sho<b>pp</b>ed　drop → dro<b>pp</b>ed</td></tr>
+ </table></div><p class="rtip">不规则动词（过去式要背）</p><div class="rtab"><table>
+  <tr><td>ought / aught 组</td><td>buy → b<b>ought</b>　bring → br<b>ought</b>　think → th<b>ought</b>　teach → t<b>aught</b>　catch → c<b>aught</b></td></tr>
+  <tr><td>变元音</td><td>come → c<b>a</b>me　win → w<b>o</b>n　sit → s<b>a</b>t　run → r<b>a</b>n　swim → sw<b>a</b>m　write → wr<b>o</b>te</td></tr>
+  <tr><td>ee / ea 变化</td><td>see → s<b>aw</b>　meet → m<b>et</b>　eat → <b>ate</b>　take → t<b>ook</b></td></tr>
+  <tr><td>d → t</td><td>send → sen<b>t</b>　spend → spen<b>t</b>　build → buil<b>t</b></td></tr>
+  <tr><td>完全不同</td><td>go → <b>went</b>　be → <b>was / were</b>　do → <b>did</b>　tell → t<b>old</b>　have → <b>had</b></td></tr>
+  <tr><td>⚠ 易错</td><td>win 不是 winned → <b>won</b>；buy 不是 buyed → <b>bought</b>；come 不是 comed → <b>came</b></td></tr>
+ </table></div>`},
+ pp:{name:"现在完成时 过去分词拼写规则",html:`<p style="margin:8px 0;font-size:14px">规则动词的过去分词 = 过去式（stopped, studied, planned）。不规则动词按下面四种类型记：</p><div class="rtab"><table>
+  <tr><td>AAA 型：三个一样</td><td>cut – cut – <b>cut</b>　put – put – <b>put</b>　let – let – <b>let</b></td></tr>
+  <tr><td>ABB 型：过去式 = 过去分词</td><td>teach – taught – <b>taught</b>　send – sent – <b>sent</b>　meet – met – <b>met</b>　win – won – <b>won</b>　buy – bought – <b>bought</b>　tell – told – <b>told</b></td></tr>
+  <tr><td>ABA 型：过去分词 = 原形</td><td>come – came – <b>come</b>　run – ran – <b>run</b>　become – became – <b>become</b></td></tr>
+  <tr><td>ABC 型：-n / -en 结尾</td><td>see – saw – <b>seen</b>　take – took – <b>taken</b>　eat – ate – <b>eaten</b>　break – broke – <b>broken</b>　write – wrote – <b>written</b>　forget – forgot – <b>forgotten</b></td></tr>
+  <tr><td>ABC 型：其他</td><td>be – was/were – <b>been</b>　go – went – <b>gone</b>　do – did – <b>done</b>　swim – swam – <b>swum</b></td></tr>
+  <tr><td>⚠ 易错</td><td>written、forgotten 要双写 t；has been ≠ has be；has taught ≠ has teached</td></tr>
+ </table></div>`},
+ g3u1:{name:"Grade 3 Unit 1 规则：-ed 和 -ing 形容词",html:`<div class="rtab"><table>
+  <tr><td>-ed 形容词</td><td>说<b>人的感受</b>：The people are <b>excited</b>.</td></tr>
+  <tr><td>-ing 形容词</td><td>说<b>一件事</b>（游戏、电影、书）怎么样：The game is <b>exciting</b>.</td></tr>
+  <tr><td>常见的一对对</td><td>excited / exciting　bored / boring　interested / interesting　tired / tiring　surprised / surprising　amazed / amazing　confused / confusing　frightened / frightening</td></tr>
+ </table></div><p class="rtip">问自己：说的是人觉得怎么样（-ed），还是东西让人觉得怎么样（-ing）？</p>`},
+ g3u2:{name:"Grade 3 Unit 2 规则：动名词",html:`<div class="rtab"><table>
+  <tr><td>什么是动名词</td><td>动词加 <b>-ing</b>，当名词用：skip → <b>skipping</b>，land → <b>landing</b></td></tr>
+  <tr><td>例句</td><td>Ashanti's friends like <b>skipping</b>.<br>Maria likes <b>landing</b> on one foot.<br><b>Cleaning</b> is hard work. I really like <b>cooking</b>.</td></tr>
+  <tr><td>常见用法</td><td>放句子开头：<b>Swimming</b> is fun.<br>like / love / enjoy 后面：I enjoy <b>reading</b>.<br>go + -ing：go <b>skiing</b>, go <b>swimming</b></td></tr>
+  <tr><td>拼写</td><td>直接加：read → read<b>ing</b>，ski → ski<b>ing</b><br>去 e：dance → danc<b>ing</b>，ride → rid<b>ing</b><br>双写：run → ru<b>nn</b>ing，skip → ski<b>pp</b>ing，swim → swi<b>mm</b>ing</td></tr>
+ </table></div>`},
+ g3u5:{name:"Grade 3 Unit 5 规则：过去进行时",html:`<div class="rtab"><table>
+  <tr><td>什么时候用</td><td>说过去某个时间<b>正在做</b>的事。</td></tr>
+  <tr><td>句型</td><td><b>was / were + 动词-ing</b><br>I / he / she / it → <b>was</b>　you / we / they → <b>were</b></td></tr>
+  <tr><td>例句</td><td>What were they doing yesterday? They <b>were sitting</b> at a table.</td></tr>
+  <tr><td>问答</td><td>What was she doing? → She <b>was playing</b>.<br>Was he sleeping? → Yes, he <b>was</b>.</td></tr>
+ </table></div>`},
+ g3u6:{name:"Grade 3 Unit 6 规则：过去进行时 + 一般过去时",html:`<div class="rtab"><table>
+  <tr><td>正在进行的事</td><td>过去进行时：I <b>was walking</b> to school this morning</td></tr>
+  <tr><td>突然发生的事</td><td>一般过去时：<b>when</b> I <b>saw</b> an orange butterfly.</td></tr>
+  <tr><td>句型</td><td>主语 + was / were + -ing + <b>when</b> + 主语 + 过去式</td></tr>
+  <tr><td>常用过去式</td><td>see → saw　ring → rang　fall → fell　come → came　go → went　hear → heard</td></tr>
+ </table></div><p class="rtip">长的、正在做的事用 was / were + -ing；短的、突然发生的事用过去式。</p>`},
+ g3u8:{name:"Grade 3 Unit 8 规则：going to 表示计划",html:`<div class="rtab"><table>
+  <tr><td>什么时候用</td><td>说将来的<b>计划</b>，说话前就已经计划好了。</td></tr>
+  <tr><td>句型</td><td>am / is / are + <b>going to</b> + 动词原形</td></tr>
+  <tr><td>例句</td><td>I'm <b>going to take</b> care of you all day.</td></tr>
+  <tr><td>am / is / are</td><td>I → <b>am</b>　he / she / it → <b>is</b>　you / we / they → <b>are</b></td></tr>
+  <tr><td>问答</td><td>Are you going to swim? → Yes, I <b>am</b>. / No, I'm <b>not</b>.</td></tr>
+ </table></div>`},
+ u5:{name:"Unit 5 规则：will vs going to",html:`<div class="rtab"><table>
+  <tr><td>will：未来事实</td><td>The sun <b>will rise</b> at 6:05 tomorrow.</td></tr>
+  <tr><td>will：相信会发生的预测</td><td>Wheels <b>will</b> always <b>be</b> a central part of life.</td></tr>
+  <tr><td>going to：未来计划</td><td>I'm <b>going to visit</b> my uncle next week.</td></tr>
+  <tr><td>going to：看到迹象的预测</td><td>Look at those big, black clouds. It's <b>going to rain</b>.</td></tr>
+  <tr><td>形式</td><td>will + 原形（won't = will not）<br>am / is / are + going to + 原形</td></tr>
+ </table></div><p class="rtip">口诀：事实和信念用 will，计划和眼见用 going to。</p>`},
+ u6:{name:"Unit 6 规则：现在进行时表将来",html:`<div class="rtab"><table>
+  <tr><td>现在进行时：已安排好的事</td><td>常带<b>具体时间或地点</b>。<br>We <b>are meeting</b> our friends at 2:00 on Friday.</td></tr>
+  <tr><td>will</td><td>未来事实、相信的预测：The moon <b>will rise</b> at ten o'clock tonight.</td></tr>
+  <tr><td>going to</td><td>未来计划、眼见的预测：Look at those clouds. We're <b>going to get</b> wet.</td></tr>
+  <tr><td>问答一致</td><td>Is he speaking today? → Yes, he <b>is</b>. He<b>'s speaking</b> at 2:00.</td></tr>
+ </table></div><p class="rtip">看到"几点 + 在哪 / 和谁"这种约好的事，用 am / is / are + -ing。</p>`},
+ u14:{name:"Unit 14 规则：虚拟条件句",html:`<div class="rtab"><table>
+  <tr><td>什么时候用</td><td>说<b>现在不可能、不是真的</b>情况。<br>If you <b>had</b> paper money, you <b>wouldn't need</b> so many coins.</td></tr>
+  <tr><td>句型</td><td>If + 主语 + <b>动词过去式</b>, 主语 + <b>would + 原形</b></td></tr>
+  <tr><td>常用形式</td><td>be → <b>were</b>（If I were you）；can → <b>could</b>（If I could fly）</td></tr>
+  <tr><td>易错</td><td>If 半句不用 would，结果半句不用 will：<br>If I <b>had</b> a bike, I <b>would</b> get to school quicker.</td></tr>
+ </table></div><p class="rtip">If 那半句用过去式，另外半句用 would + 原形。</p>`},
+};
+
+const app = document.getElementById("app");
+let S = null;
+let G = (()=>{try{return +localStorage.getItem("gt-grade")||5}catch(e){return 5}})();
+const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc = s => String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const norm = s => s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[.!?,]/g,"").replace(/\s+/g," ").trim();
+const shuffle = a => {a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const unitOf = m => UNITS.find(u=>u.modes.some(x=>x.id===m));
+const modeOf = m => UNITS.flatMap(u=>u.modes).find(x=>x.id===m);
+const ruleBox = (k,open) => `<details${open?" open":""}><summary>${RULES[k].name}</summary>${RULES[k].html}</details>`;
+
+function render(q,hint,filled){
+  let h = esc(q.q).replace(/\[\[(.+?)\]\]/g,(m,x)=>`<span class="sig${hint?"":" off"}">${x}</span>`);
+  h = h.replace(/\(([a-z ]+)\)/g,'<span class="hintverb">($1)</span>');
+  let first = true;
+  h = h.replace(/___/g,()=>{const out=`<span class="blank">${first&&filled?esc(filled):"&nbsp;"}</span>`;first=false;return out});
+  if(q.cat) h = `“${h}”<span class="ask">这句是哪种用法？</span>`;
+  return h;
+}
+
+function home(){
+  const best = store.get("gt-best")||{};
+  const gu = UNITS.filter(u=>u.grade===G), mixN = gu.map(u=>u.name.replace("Unit ","")).join("、");
+  app.innerHTML = `<div class="grades">${[5,3].map(g=>`<button class="gbtn${g===G?" on":""}" data-g="${g}">Grade ${g} · ${g===5?"五年级":"三年级"}</button>`).join("")}</div>
+  <div class="label" style="margin-top:14px">选择单元 Choose a unit</div>
+  <div class="modes">${gu.map(u=>{const i=UNITS.indexOf(u);return `<button class="mode" data-u="${i}"><span class="tag">${u.name}</span><b>${u.title}</b><small>${u.sub}</small><small>${u.modes.length} 组练习 · ${BANK.filter(q=>unitOf(q.c)===u).length} 题</small></button>`}).join("")}
+  <button class="mode mix" data-mix="1"><span class="tag">Grade ${G} 全部单元</span><b>综合挑战</b><small>Unit ${mixN} 混合，关键词不标红</small>${best["mix"+G]!=null?`<span class="best">最高分 ${best["mix"+G]} / 10</span>`:""}</button>
+  <button class="mode mix" data-pick="1"><span class="tag">自由组卷</span><b>自选单元一起考</b><small>勾选几个单元（可跨年级），10 / 20 / 30 题混合出题</small></button></div>`;
+  app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{G=+b.dataset.g;try{localStorage.setItem("gt-grade",G)}catch(e){}home()});
+  app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>submenu(+b.dataset.u));
+  app.querySelector("[data-mix]").onclick=()=>start("mix"+G);
+  app.querySelector("[data-pick]").onclick=pickMenu;
+}
+function pickState(){const P=store.get("gt-pick")||{};return {u:P.u||[],n:P.n||20}}
+function pickMenu(){
+  const P=pickState(),best=store.get("gt-best")||{};
+  const n=BANK.filter(q=>P.u.includes(unitOf(q.c).id)).length;
+  app.innerHTML=`<div class="top"><button class="back" id="back">← 返回目录</button></div>
+  <div class="label" style="margin-top:14px">自选单元组卷 · 勾选要一起考的单元（可跨年级）</div>
+  ${[5,3].map(g=>`<div class="label" style="margin-top:12px">Grade ${g}</div><div class="modes">${UNITS.filter(u=>u.grade===g).map(u=>{const on=P.u.includes(u.id);return `<button class="mode" data-pu="${u.id}" style="${on?"border-color:var(--blue);background:var(--blue-soft)":""}"><span class="tag">${on?"✓ 已选":u.name}</span><b>${u.name} · ${u.title}</b><small>${BANK.filter(q=>unitOf(q.c)===u).length} 题</small></button>`}).join("")}</div>`).join("")}
+  <div class="label" style="margin-top:14px">题量</div><div class="grades" style="margin-top:8px">${[10,20,30].map(k=>`<button class="gbtn${P.n===k?" on":""}" data-pn="${k}">${k} 题</button>`).join("")}</div>
+  <div class="actions"><span class="count" style="align-self:center">已选 ${P.u.length} 个单元 · 题库 ${n} 题</span><button class="btn" id="go" ${P.u.length?"":"disabled style=\"opacity:.45\""}>开始考试 Start</button></div>`;
+  document.getElementById("back").onclick=home;
+  app.querySelectorAll("[data-pu]").forEach(b=>b.onclick=()=>{const id=b.dataset.pu,u=P.u.includes(id)?P.u.filter(x=>x!==id):[...P.u,id];store.set("gt-pick",{u,n:P.n});pickMenu()});
+  app.querySelectorAll("[data-pn]").forEach(b=>b.onclick=()=>{store.set("gt-pick",{u:P.u,n:+b.dataset.pn});pickMenu()});
+  document.getElementById("go").onclick=()=>{if(P.u.length)start("mixpick")};
+}
+
+function submenu(ui){
+  const u = UNITS[ui], best = store.get("gt-best")||{};
+  app.innerHTML = `<div class="top"><button class="back" id="back">← 返回目录</button></div>
+  ${[...new Set(u.modes.map(m=>m.group||""))].map(g=>`<div class="label" style="margin-top:14px">Grade ${u.grade} · ${u.name} · ${g||u.title} · 选择一组练习</div>
+  <div class="modes">${u.modes.filter(m=>(m.group||"")===g).map(m=>`<button class="mode" data-s="${m.id}">${m.weak?'<span class="tag">Quiz 1 重点</span>':""}<b>${m.name}</b><small>${m.sub}</small>
+    ${best[m.id]!=null?`<span class="best">最高分 ${best[m.id]} / 10</span>`:""}</button>`).join("")}</div>`).join("")}
+  <div class="rules"><div class="label">课本规则 · 先看规则再做题</div>${ruleBox(u.id,true)}${(u.extra||[]).map(k=>ruleBox(k,false)).join("")}</div>`;
+  document.getElementById("back").onclick=home;
+  app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>start(b.dataset.s));
+}
+const up = () => { if(S && !S.mode.startsWith("mix")) submenu(UNITS.indexOf(unitOf(S.mode))); else home(); };
+
+function start(mode,list){
+  if(mode==="mixpick"&&!list){const P=pickState();list=shuffle(BANK.filter(q=>P.u.includes(unitOf(q.c).id))).slice(0,P.n);if(!list.length)return pickMenu();}
+  const pool = list || shuffle(mode.startsWith("mix")?BANK.filter(q=>unitOf(q.c).grade===+mode.slice(3)):BANK.filter(q=>q.c===mode)).slice(0,10);
+  S = {mode, qs:pool, i:0, right:0, wrong:[], hint:!mode.startsWith("mix"), retry:!!list&&mode!=="mixpick"};
+  ask();
+}
+
+function ask(){
+  const q = S.qs[S.i], n = S.qs.length, u = unitOf(q.c);
+  const opts = q.t==="mc" ? (q.cat ? q.o.map((t,i)=>({t,i})) : shuffle(q.o.map((t,i)=>({t,i})))) : null;
+  app.innerHTML = `<div class="top"><button class="back" id="back">${!S.mode.startsWith("mix")?"← 返回上一级":"← 返回目录"}</button><span class="count">${S.mode.startsWith("mix")?u.name+" · ":""}${S.i+1} / ${n}</span><div class="bar"><i style="width:${S.i/n*100}%"></i></div><span class="count">✓ ${S.right}</span></div>
+  <div class="q" id="qtext">${render(q,S.hint)}</div>
+  ${q.t==="mc" ? `<div class="opts">${opts.map((o,k)=>`<button class="opt" data-i="${o.i}"><span class="k">${"ABCDE"[k]}</span>${esc(o.t)}</button>`).join("")}</div>`
+   : `<form class="fill" id="f"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="写在这里 Type here"><button class="btn" type="submit">检查 Check</button></form>`}
+  <div id="fb"></div>
+  <div class="qrule">${ruleBox(modeOf(q.c).rule||u.id,false).replace("<summary>","<summary>📖 查看规则 ")}</div>`;
+  document.getElementById("back").onclick=up;
+  if(q.t==="mc") app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>check(+b.dataset.i,b));
+  else { const inp=document.getElementById("ans"); inp.focus({preventScroll:true});
+    document.getElementById("f").onsubmit=e=>{e.preventDefault(); if(inp.value.trim()) check(inp.value)}; }
+}
+
+function check(v,btn){
+  const q = S.qs[S.i];
+  let ok, your, correct;
+  if(q.t==="mc"){ ok = v===q.a; your=q.o[v]; correct=q.o[q.a];
+    app.querySelectorAll(".opt").forEach(b=>{b.disabled=true; const i=+b.dataset.i; if(i===q.a)b.classList.add("right"); else if(b===btn)b.classList.add("wrong")});
+  } else { ok = q.a.some(a=>norm(a)===norm(v)); your=v.trim(); correct=q.a[0];
+    document.getElementById("ans").disabled=true; app.querySelector("#f .btn").remove();
+    document.getElementById("qtext").innerHTML = render(q,true,correct);
+  }
+  if(ok) S.right++; else S.wrong.push({q,your,correct});
+  const last = S.i===S.qs.length-1;
+  document.getElementById("fb").innerHTML = `<div class="fb ${ok?"ok":"no"}"><span class="mark">${ok?"✓":"✗"}</span>
+    <span class="head">${ok?"Correct! 答对了":"正确答案：<b>"+esc(correct)+"</b>"}</span><span class="why">${esc(q.w)}</span></div>
+    <div class="actions"><button class="btn" id="nx">${last?"看成绩 Results":"下一题 Next →"}</button></div>`;
+  const nx=document.getElementById("nx"); nx.focus({preventScroll:true});
+  nx.onclick=()=>{ if(last) finish(); else {S.i++; ask();} };
+}
+
+function finish(){
+  const n=S.qs.length, best=store.get("gt-best")||{};
+  if(!S.retry && n===10 && (best[S.mode]==null || S.right>best[S.mode])){best[S.mode]=S.right; store.set("gt-best",best)}
+  const msg = S.right===n?"全对！太棒了 Perfect!":S.right>=8?"很好！再看看错题。":S.right>=5?"不错，错题再练一次吧。":"先看规则，再试一次。";
+  app.innerHTML = `<div class="top"><div><div class="label">成绩 Score</div><span class="score">${S.right} / ${n}</span></div><p style="margin:0;font-weight:700">${msg}</p></div>
+  ${S.wrong.length?`<div class="label" style="margin-top:18px">错题回顾 Review</div><div class="review">${S.wrong.map(w=>`<div class="ritem">${render(w.q,true)}<br>
+    你的答案 <span class="you">${esc(w.your)}</span> → <span class="ans">${esc(w.correct)}</span><br><span style="color:var(--muted)">${esc(w.q.w)}</span></div>`).join("")}</div>`:""}
+  <div class="actions">${S.wrong.length?'<button class="btn ghost" id="rw">再练错题 Retry mistakes</button>':""}
+    <button class="btn ghost" id="again">再来一组</button><button class="btn" id="hm">${!S.mode.startsWith("mix")?"返回上一级":"返回目录"}</button></div>`;
+  if(S.wrong.length) document.getElementById("rw").onclick=()=>start(S.mode, shuffle(S.wrong.map(w=>w.q)));
+  document.getElementById("again").onclick=()=>start(S.mode);
+  document.getElementById("hm").onclick=up;
+}
+home();
+}
+</script>
+</body>
+</html>
